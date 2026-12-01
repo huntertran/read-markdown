@@ -27,12 +27,12 @@ export function activate(context: vscode.ExtensionContext): { manager: PreviewMa
   context.subscriptions.push(
     vscode.commands.registerCommand('readMarkdown.openPreview', async (uri?: vscode.Uri) => {
       const target = resolveTarget(uri);
-      if (!target) return void vscode.window.showInformationMessage('Read Markdown: open a Markdown file first.');
+      if (!target) return void vscode.window.showInformationMessage(vscode.l10n.t('Read Markdown: open a Markdown file first.'));
       await m.open(target, vscode.ViewColumn.Active, false);
     }),
     vscode.commands.registerCommand('readMarkdown.openPreviewToSide', async (uri?: vscode.Uri) => {
       const target = resolveTarget(uri);
-      if (!target) return void vscode.window.showInformationMessage('Read Markdown: open a Markdown file first.');
+      if (!target) return void vscode.window.showInformationMessage(vscode.l10n.t('Read Markdown: open a Markdown file first.'));
       await m.open(target, vscode.ViewColumn.Beside, true);
     }),
     vscode.commands.registerCommand('readMarkdown.toggleNav', () => m.toggleNav()),

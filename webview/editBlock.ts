@@ -3,6 +3,7 @@
 // extension; saving sends the text back, and the extension replaces those lines with a
 // WorkspaceEdit (undoable, version-checked). Renders arriving while a block is open are held back
 // so they do not wipe the textarea, then applied when it closes.
+import * as l10n from '@vscode/l10n';
 import type { EditError, ToWebview } from '../src/protocol';
 import { post } from './api';
 import { hideBlockActions, registerBlockAction } from './blockActions';
@@ -31,14 +32,14 @@ interface Session {
 }
 
 const MESSAGES: Record<EditError, string> = {
-  stale: 'The file changed since this block was opened. Copy your text if you need it, then Cancel to reload the preview.',
-  readonly: 'This document is read-only.',
-  invalid: 'This block no longer matches the source. Cancel and try again.',
-  failed: 'VS Code could not apply the edit.',
+  stale: l10n.t('The file changed since this block was opened. Copy your text if you need it, then Cancel to reload the preview.'),
+  readonly: l10n.t('This document is read-only.'),
+  invalid: l10n.t('This block no longer matches the source. Cancel and try again.'),
+  failed: l10n.t('VS Code could not apply the edit.'),
 };
 const OPEN_MESSAGES: Record<EditError, string> = {
   ...MESSAGES,
-  stale: 'The preview is updating. Try again in a moment.',
+  stale: l10n.t('The preview is updating. Try again in a moment.'),
 };
 
 const TASK_CLASS = 'task-list-item-checkbox';
@@ -58,7 +59,7 @@ export function initBlockEdit(options: Options): void {
   // Primary action, so it gets a rail button rather than a menu item.
   registerBlockAction({
     id: 'edit',
-    label: 'Edit this block',
+    label: l10n.t('Edit this block'),
     icon: '✎',
     placement: 'rail',
     when: (block) => enabled && !session && !isRawHtml(block),
@@ -128,7 +129,7 @@ export function syncTaskCheckboxes(): void {
       continue;
     }
     input.disabled = !enabled;
-    input.title = enabled ? (input.checked ? 'Mark as not done' : 'Mark as done') : '';
+    input.title = enabled ? (input.checked ? l10n.t('Mark as not done') : l10n.t('Mark as done')) : '';
   }
 }
 
@@ -210,7 +211,7 @@ function open(block: HTMLElement, start: number, end: number, docVersion: number
   textarea.className = 'rm-edit-input';
   textarea.spellcheck = false;
   textarea.value = text;
-  textarea.setAttribute('aria-label', `Markdown source, lines ${start + 1}–${end}`);
+  textarea.setAttribute('aria-label', l10n.t('Markdown source, lines {0}–{1}', start + 1, end));
 
   const notice = document.createElement('div');
   notice.className = 'rm-edit-notice';
@@ -221,9 +222,9 @@ function open(block: HTMLElement, start: number, end: number, docVersion: number
   bar.className = 'rm-edit-bar';
   const hint = document.createElement('span');
   hint.className = 'rm-edit-hint';
-  hint.textContent = `${isMac ? '⌘' : 'Ctrl'}+Enter to save · Esc to cancel`;
-  const cancel = button('Cancel', 'rm-edit-cancel', () => cancelEdit());
-  const save = button('Save', 'rm-edit-save', () => commit());
+  hint.textContent = l10n.t('{0}+Enter to save · Esc to cancel', isMac ? '⌘' : 'Ctrl');
+  const cancel = button(l10n.t('Cancel'), 'rm-edit-cancel', () => cancelEdit());
+  const save = button(l10n.t('Save'), 'rm-edit-save', () => commit());
   bar.append(hint, cancel, save);
 
   editor.append(textarea, notice, bar);

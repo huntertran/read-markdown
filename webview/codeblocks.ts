@@ -1,3 +1,4 @@
+import * as l10n from '@vscode/l10n';
 import { post } from './api';
 import { REMOVED_SELECTOR } from './changes';
 
@@ -16,8 +17,8 @@ export function decorateCodeBlocks(root: HTMLElement, opts: CodeBlockOptions): v
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'rm-copy';
-    button.textContent = 'Copy';
-    button.title = 'Copy code';
+    button.textContent = l10n.t('Copy');
+    button.title = l10n.t('Copy code');
     pre.append(button);
   }
 }
@@ -51,10 +52,10 @@ export function initCodeBlocks(root: HTMLElement): void {
     const code = button.parentElement?.querySelector('code');
     if (!code) return;
     post({ type: 'copy', text: code.textContent ?? '' });
-    button.textContent = 'Copied';
+    button.textContent = l10n.t('Copied');
     button.classList.add('rm-copied');
     setTimeout(() => {
-      button.textContent = 'Copy';
+      button.textContent = l10n.t('Copy');
       button.classList.remove('rm-copied');
     }, 1500);
   });

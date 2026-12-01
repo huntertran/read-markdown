@@ -2,6 +2,7 @@
 // router, toolbar buttons and link clicks. `main.ts` (the bundle entry) only calls `startPreview()`; the
 // work happens there and not at import time, so tests can build the shell first and start the preview
 // against it. The render steps are passed in (`RenderStages`) so a test can record their order.
+import * as l10n from '@vscode/l10n';
 import type { ChangesMode, ChangesView, ToWebview, UiConfig } from '../src/protocol';
 import { assertNever } from '../src/assertNever';
 import { $, getState, patchState, post } from './api';
@@ -372,7 +373,7 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
 
   function updateChangesButton(mode: ChangesView | undefined): void {
     changesButton.hidden = !mode;
-    const label = mode === 'inline' ? 'Show changes as bars only' : 'Show changes inline';
+    const label = mode === 'inline' ? l10n.t('Show changes as bars only') : l10n.t('Show changes inline');
     changesButton.title = label;
     changesButton.setAttribute('aria-label', label);
     changesButton.setAttribute('aria-pressed', String(mode === 'inline'));
@@ -542,7 +543,7 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
     const sections = content.querySelectorAll('section.rm-section');
     foldAll.hidden = sections.length === 0;
     const anyExpanded = [...sections].some((s) => !s.classList.contains('rm-collapsed'));
-    const label = anyExpanded ? 'Collapse all sections' : 'Expand all sections';
+    const label = anyExpanded ? l10n.t('Collapse all sections') : l10n.t('Expand all sections');
     foldAll.dataset.mode = anyExpanded ? 'collapse' : 'expand';
     foldAll.title = label;
     foldAll.setAttribute('aria-label', label);
@@ -574,7 +575,7 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
   initBlockActions(content);
   registerBlockAction({
     id: 'source',
-    label: 'Show source',
+    label: l10n.t('Show source'),
     placement: 'menu',
     run: (block) => post({ type: 'showSource', line: Number(block.dataset.line) }),
   });

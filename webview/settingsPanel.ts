@@ -1,5 +1,6 @@
 // Gear popover with the most common reading settings, grouped into icon tabs. Changes are
 // written to VS Code settings by the extension, which then broadcasts the new config back to every preview.
+import * as l10n from '@vscode/l10n';
 import {
   CHANGES_MODES,
   HEADING_HIGHLIGHTS,
@@ -25,31 +26,31 @@ function labelled<T extends string>(values: readonly T[], labels: Record<T, stri
 }
 
 const PRESET_LABELS: Record<ThemePreset, string> = {
-  vscode: 'Follow VS Code',
-  light: 'Light',
-  dark: 'Dark',
-  sepia: 'Sepia',
-  'high-contrast': 'High contrast',
+  vscode: l10n.t('Follow VS Code'),
+  light: l10n.t('Light'),
+  dark: l10n.t('Dark'),
+  sepia: l10n.t('Sepia'),
+  'high-contrast': l10n.t('High contrast'),
 };
 const HIGHLIGHT_LABELS: Record<HeadingHighlight, string> = {
-  none: 'Plain',
-  underline: 'Underline',
-  background: 'Background',
-  leftBorder: 'Left border',
+  none: l10n.t('Plain'),
+  underline: l10n.t('Underline'),
+  background: l10n.t('Background'),
+  leftBorder: l10n.t('Left border'),
 };
-const NAV_POSITION_LABELS: Record<NavPosition, string> = { left: 'Left', right: 'Right' };
+const NAV_POSITION_LABELS: Record<NavPosition, string> = { left: l10n.t('Left'), right: l10n.t('Right') };
 const MERMAID_THEME_LABELS: Record<MermaidTheme, string> = {
-  auto: 'Match preview',
-  default: 'Default / Dark',
+  auto: l10n.t('Match preview'),
+  default: l10n.t('Default / Dark'),
   neo: 'Neo',
   redux: 'Redux',
-  'redux-color': 'Redux color',
-  base: 'Base (light only)',
-  forest: 'Forest (light only)',
-  neutral: 'Neutral (light only)',
+  'redux-color': l10n.t('Redux color'),
+  base: l10n.t('Base (light only)'),
+  forest: l10n.t('Forest (light only)'),
+  neutral: l10n.t('Neutral (light only)'),
 };
-const MERMAID_LOOK_LABELS: Record<MermaidLook, string> = { classic: 'Classic', neo: 'Neo', handDrawn: 'Hand-drawn' };
-const CHANGES_MODE_LABELS: Record<ChangesMode, string> = { inline: 'Inline', gutter: 'Bars only', off: 'Off' };
+const MERMAID_LOOK_LABELS: Record<MermaidLook, string> = { classic: l10n.t('Classic'), neo: 'Neo', handDrawn: l10n.t('Hand-drawn') };
+const CHANGES_MODE_LABELS: Record<ChangesMode, string> = { inline: l10n.t('Inline'), gutter: l10n.t('Bars only'), off: l10n.t('Off') };
 
 export type Control =
   | { kind: 'select'; key: QuickSettingKey; label: string; options: [string, string][]; get: (c: UiConfig) => string; parse?: (v: string) => unknown }
@@ -72,23 +73,23 @@ export interface Section {
 export const SECTIONS: Section[] = [
   {
     id: 'appearance',
-    title: 'Appearance',
+    title: l10n.t('Appearance'),
     icon: '<path d="M3 13 7 3h2l4 10M5 9h6"/>',
     controls: [
       {
         kind: 'select',
         key: 'theme.preset',
-        label: 'Theme',
+        label: l10n.t('Theme'),
         options: labelled(THEME_PRESETS, PRESET_LABELS),
         get: (c) => c.preset,
       },
-      { kind: 'range', key: 'body.fontSize', label: 'Font size', min: 10, max: 28, step: 1, get: (c) => c.fontSize, format: (v) => `${v}px` },
-      { kind: 'range', key: 'body.lineHeight', label: 'Line height', min: 1.2, max: 2.4, step: 0.05, get: (c) => c.lineHeight, format: (v) => v.toFixed(2) },
-      { kind: 'range', key: 'headings.scale', label: 'Heading size', min: 0.7, max: 1.6, step: 0.05, get: (c) => c.headingScale, format: (v) => `${Math.round(v * 100)}%` },
+      { kind: 'range', key: 'body.fontSize', label: l10n.t('Font size'), min: 10, max: 28, step: 1, get: (c) => c.fontSize, format: (v) => `${v}px` },
+      { kind: 'range', key: 'body.lineHeight', label: l10n.t('Line height'), min: 1.2, max: 2.4, step: 0.05, get: (c) => c.lineHeight, format: (v) => v.toFixed(2) },
+      { kind: 'range', key: 'headings.scale', label: l10n.t('Heading size'), min: 0.7, max: 1.6, step: 0.05, get: (c) => c.headingScale, format: (v) => `${Math.round(v * 100)}%` },
       {
         kind: 'select',
         key: 'headings.highlight',
-        label: 'Heading style',
+        label: l10n.t('Heading style'),
         options: labelled(HEADING_HIGHLIGHTS, HIGHLIGHT_LABELS),
         get: (c) => c.headingHighlight,
       },
@@ -96,35 +97,35 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'layout',
-    title: 'Layout & navigation',
+    title: l10n.t('Layout & navigation'),
     icon: '<rect x="2" y="3" width="12" height="10" rx="1"/><path d="M6 3v10"/>',
     controls: [
       {
         kind: 'range',
         key: 'body.maxWidth',
-        label: 'Content width',
+        label: l10n.t('Content width'),
         min: 400,
         max: 1600,
         step: 20,
         get: (c) => c.maxWidth,
-        format: (v) => (v === 0 ? 'Full' : `${v}px`),
+        format: (v) => (v === 0 ? l10n.t('Full') : `${v}px`),
         disabled: (c) => c.fullWidth,
       },
-      { kind: 'checkbox', key: 'body.fullWidth', label: 'Fill screen width', get: (c) => c.fullWidth },
-      { kind: 'checkbox', key: 'preview.lineNumbers', label: 'Show source line numbers', get: (c) => c.sourceLineNumbers },
-      { kind: 'checkbox', key: 'code.lineNumbers', label: 'Line numbers in code blocks', get: (c) => c.codeLineNumbers },
-      { kind: 'checkbox', key: 'nav.show', label: 'Show quick navigation', get: (c) => c.navShow },
+      { kind: 'checkbox', key: 'body.fullWidth', label: l10n.t('Fill screen width'), get: (c) => c.fullWidth },
+      { kind: 'checkbox', key: 'preview.lineNumbers', label: l10n.t('Show source line numbers'), get: (c) => c.sourceLineNumbers },
+      { kind: 'checkbox', key: 'code.lineNumbers', label: l10n.t('Line numbers in code blocks'), get: (c) => c.codeLineNumbers },
+      { kind: 'checkbox', key: 'nav.show', label: l10n.t('Show quick navigation'), get: (c) => c.navShow },
       {
         kind: 'select',
         key: 'nav.position',
-        label: 'Navigation side',
+        label: l10n.t('Navigation side'),
         options: labelled(NAV_POSITIONS, NAV_POSITION_LABELS),
         get: (c) => c.navPosition,
       },
       {
         kind: 'select',
         key: 'nav.maxDepth',
-        label: 'Navigation depth',
+        label: l10n.t('Navigation depth'),
         options: ['1', '2', '3', '4', '5', '6'].map((v) => [v, `H1–H${v}`] as [string, string]),
         get: (c) => String(c.navMaxDepth),
         parse: Number,
@@ -133,13 +134,13 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'tables',
-    title: 'Tables',
+    title: l10n.t('Tables'),
     icon: '<rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 7h12M2 10h12M7 3v10"/>',
     controls: [
       {
         kind: 'color',
         key: 'table.headerBackgroundColor',
-        label: 'Header background',
+        label: l10n.t('Header background'),
         cssVar: '--rm-table-header-bg',
         probe: 'backgroundColor',
         get: (c) => c.tableHeaderBackgroundColor,
@@ -147,7 +148,7 @@ export const SECTIONS: Section[] = [
       {
         kind: 'color',
         key: 'table.headerTextColor',
-        label: 'Header text',
+        label: l10n.t('Header text'),
         cssVar: '--rm-table-header-fg',
         probe: 'color',
         get: (c) => c.tableHeaderTextColor,
@@ -156,20 +157,20 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'diagrams',
-    title: 'Diagrams',
+    title: l10n.t('Diagrams'),
     icon: '<rect x="2" y="2" width="5" height="4" rx="1"/><rect x="9" y="10" width="5" height="4" rx="1"/><path d="M4.5 6v3.5a1 1 0 0 0 1 1H9"/>',
     controls: [
       {
         kind: 'select',
         key: 'mermaid.theme',
-        label: 'Diagram theme',
+        label: l10n.t('Diagram theme'),
         options: labelled(MERMAID_THEMES, MERMAID_THEME_LABELS),
         get: (c) => c.mermaidTheme,
       },
       {
         kind: 'select',
         key: 'mermaid.look',
-        label: 'Diagram style',
+        label: l10n.t('Diagram style'),
         options: labelled(MERMAID_LOOKS, MERMAID_LOOK_LABELS),
         get: (c) => c.mermaidLook,
       },
@@ -177,15 +178,15 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'editing',
-    title: 'Editing & changes',
+    title: l10n.t('Editing & changes'),
     icon: '<path d="M10.5 2.5 13.5 5.5 6 13H3v-3z"/>',
     controls: [
-      { kind: 'checkbox', key: 'edit.enabled', label: 'Edit blocks in preview (✎)', get: (c) => c.editable },
-      { kind: 'checkbox', key: 'edit.doubleClick', label: 'Double-click to edit', get: (c) => c.editDoubleClick, parent: (c) => c.editable },
+      { kind: 'checkbox', key: 'edit.enabled', label: l10n.t('Edit blocks in preview (✎)'), get: (c) => c.editable },
+      { kind: 'checkbox', key: 'edit.doubleClick', label: l10n.t('Double-click to edit'), get: (c) => c.editDoubleClick, parent: (c) => c.editable },
       {
         kind: 'select',
         key: 'changes.mode',
-        label: 'Changes vs git',
+        label: l10n.t('Changes vs git'),
         options: labelled(CHANGES_MODES, CHANGES_MODE_LABELS),
         get: (c) => c.changesMode,
       },
@@ -193,11 +194,11 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'tasks',
-    title: 'Task lists',
+    title: l10n.t('Task lists'),
     icon: '<rect x="2" y="2.5" width="4" height="4" rx="0.5"/><path d="m2.8 4.5 1 1 1.6-2M8 4.5h6M2 10.5h4v4H2zM8 12.5h6"/>',
     controls: [
-      { kind: 'checkbox', key: 'tasks.agentProgress', label: 'Show agent progress on task lists', get: (c) => c.agentProgress },
-      { kind: 'checkbox', key: 'tasks.progress', label: 'Progress bar & outline counts', get: (c) => c.taskProgress, parent: (c) => c.agentProgress },
+      { kind: 'checkbox', key: 'tasks.agentProgress', label: l10n.t('Show agent progress on task lists'), get: (c) => c.agentProgress },
+      { kind: 'checkbox', key: 'tasks.progress', label: l10n.t('Progress bar & outline counts'), get: (c) => c.taskProgress, parent: (c) => c.agentProgress },
     ],
   },
 ];
@@ -223,7 +224,7 @@ export function initSettingsPanel(container: HTMLElement, toggle: HTMLElement): 
   panel = container;
   const title = document.createElement('div');
   title.className = 'rm-settings-title';
-  title.textContent = 'Reading settings';
+  title.textContent = l10n.t('Reading settings');
   panel.append(title);
 
   // Icon tabs, one per section. All tab panels share one grid cell (see preview.css), so the pane keeps
@@ -231,7 +232,7 @@ export function initSettingsPanel(container: HTMLElement, toggle: HTMLElement): 
   const tabList = document.createElement('div');
   tabList.className = 'rm-settings-tabs';
   tabList.setAttribute('role', 'tablist');
-  tabList.setAttribute('aria-label', 'Setting groups');
+  tabList.setAttribute('aria-label', l10n.t('Setting groups'));
   const tabName = document.createElement('div');
   tabName.className = 'rm-settings-tab-name';
   tabName.setAttribute('aria-hidden', 'true');
@@ -293,7 +294,7 @@ export function initSettingsPanel(container: HTMLElement, toggle: HTMLElement): 
   const more = document.createElement('button');
   more.type = 'button';
   more.className = 'rm-settings-more';
-  more.textContent = 'All settings (fonts, colors, custom CSS)…';
+  more.textContent = l10n.t('All settings (fonts, colors, custom CSS)…');
   more.addEventListener('click', () => post({ type: 'openSettings' }));
   panel.append(more);
 
@@ -353,8 +354,8 @@ function buildRow(control: Control): HTMLElement {
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'rm-settings-reset';
-    reset.textContent = 'Default';
-    reset.title = 'Use the theme color';
+    reset.textContent = l10n.t('Default');
+    reset.title = l10n.t('Use the theme color');
     const root = document.documentElement.style;
     // Live preview while dragging in the picker; the setting is written when the picker closes.
     input.addEventListener('input', () => root.setProperty(control.cssVar, input.value));

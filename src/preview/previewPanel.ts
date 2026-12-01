@@ -160,7 +160,7 @@ export class PreviewPanel implements vscode.Disposable {
   }
 
   private updateTitle(): void {
-    if (this.kind === 'panel') this.panel.title = `Preview ${path.basename(this.document.uri.path)}`;
+    if (this.kind === 'panel') this.panel.title = vscode.l10n.t('Preview {0}', path.basename(this.document.uri.path));
   }
 
   // ---- rendering -------------------------------------------------------------------------

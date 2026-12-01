@@ -685,7 +685,7 @@ body.rm-nav-visible[data-nav-position='right'] #rm-settings {
 /* Three dots as background layers on one pseudo-element, each bouncing in turn. */
 .rm-markdown .task-list-item[data-task='active'] > label::after,
 .rm-markdown .task-list-item[data-task='active'] > p:first-child > label::after {
-  content: 'working';
+  content: var(--rm-working-label, 'working');
   display: inline-block;
   margin-left: 0.5em;
   padding-right: 20px;

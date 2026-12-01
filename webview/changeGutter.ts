@@ -2,6 +2,7 @@
 // `changes.ts`, plus the jump buttons and hover pairing of moved blocks. The bars live in an overlay
 // in #rm-main (outside #rm-content, which is replaced on every render) and never take pointer events.
 // The same changes are also marked on the scrollbar (overview ruler, like the editor's).
+import * as l10n from '@vscode/l10n';
 import { CHANGED_SELECTOR } from './changes';
 import { expandTo, isFolded } from './sections';
 import { invalidate } from './scroll';
@@ -308,7 +309,7 @@ function jumpButton(id: string, side: 'from' | 'to', down: boolean, x: number, y
   b.dataset.moveId = id;
   b.dataset.side = side;
   b.textContent = down ? '↓' : '↑';
-  b.title = side === 'from' ? 'Moved: go to the new location' : 'Moved: go to the old location';
+  b.title = side === 'from' ? l10n.t('Moved: go to the new location') : l10n.t('Moved: go to the old location');
   b.setAttribute('aria-label', b.title);
   b.style.transform = `translate(${x}px, ${y}px)`;
   return b;

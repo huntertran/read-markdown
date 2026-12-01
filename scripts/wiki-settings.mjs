@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const OUT = 'wiki/Settings.md';
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+const messages = JSON.parse(readFileSync('package.nls.json', 'utf8'));
 const props = pkg.contributes.configuration.properties;
 const restricted = new Set(pkg.capabilities?.untrustedWorkspaces?.restrictedConfigurations ?? []);
 
@@ -33,7 +34,8 @@ const GROUPS = {
 
 /** Inline text for a table cell: settings links become code, line breaks and pipes are escaped. */
 function cell(text) {
-  return String(text)
+  const key = /^%(.+)%$/.exec(text)?.[1];
+  return String(key ? messages[key] : text)
     .replace(/`#(readMarkdown\.[\w.]+)#`/g, '`$1`')
     .replace(/\|/g, '\\|')
     .replace(/\r?\n/g, '<br>');

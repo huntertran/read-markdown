@@ -1,7 +1,7 @@
 # Read Markdown
 
 A reading-focused Markdown preview for VS Code, built for the long documents AI coding agents generate
-(plans, specs, reports).
+(plans, specs, reports). The interface follows your VS Code display language and supports English and Simplified Chinese (简体中文).
 
 ![Jumping through a long document with the outline, filtering headings and folding sections](docs/images/outline.gif)
 
