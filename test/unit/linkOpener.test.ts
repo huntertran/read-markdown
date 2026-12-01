@@ -1,3 +1,4 @@
+import * as l10n from '@vscode/l10n';
 import * as assert from 'node:assert/strict';
 import type * as vscode from 'vscode';
 import { LinkOpener, type LinkHost, outsideTargetPrompt } from '../../src/preview/linkOpener';
@@ -64,6 +65,7 @@ function setup(o: Options = {}): Setup {
   let settle: ((answer: boolean) => void) | undefined;
   const confirmGate = { resolve: (answer: boolean): void => settle?.(answer) };
   const host: LinkHost = {
+    l10n,
     pathContext: () => context,
     toUri: (ref) => fakeUri(ref, windows),
     confirm: (target) => {
@@ -367,7 +369,7 @@ describe('LinkOpener', () => {
 
 describe('outsideTargetPrompt', () => {
   it('shows the fsPath of a file target', () => {
-    const p = outsideTargetPrompt(fakeUri({ scheme: 'file', authority: 'host', path: '/share/x.md' }, true));
+    const p = outsideTargetPrompt(fakeUri({ scheme: 'file', authority: 'host', path: '/share/x.md' }, true), l10n);
     assert.equal(p.message, 'This link opens a file outside the workspace.');
     assert.equal(p.detail, 'The link points to:\n\\\\host\\share\\x.md');
     assert.equal(p.accept, 'Open');
@@ -380,7 +382,7 @@ describe('outsideTargetPrompt', () => {
       path: '/x.md',
       fsPath: '/x.md',
       toString: (skipEncoding?: boolean) => `vscode-remote://ssh-remote+box/x.md#${String(skipEncoding)}`,
-    } as unknown as vscode.Uri);
+    } as unknown as vscode.Uri, l10n);
     assert.equal(p.detail, 'The link points to:\nvscode-remote://ssh-remote+box/x.md#true');
   });
 });

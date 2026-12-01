@@ -483,6 +483,7 @@ const SCENES = {
       const row = (label) => v.locator('.rm-settings-row', { has: v.locator('.rm-settings-label', { hasText: label }) }).first();
       await s.record('settings', async () => {
         await s.click(v.locator('#rm-open-settings'));
+        await s.click(v.locator('#rm-settings-tab-appearance'));
         await sleep(700);
         for (const preset of ['sepia', 'light']) {
           await s.moveTo(row('Theme').locator('select'));

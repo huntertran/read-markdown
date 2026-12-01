@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import type { AutoOpen, ChangesMode, MermaidLook, MermaidTheme, NavPosition, UiConfig } from '../protocol';
+import type { AutoOpen, ChangesMode, MermaidLook, MermaidTheme, NavPosition, PreviewLanguage, UiConfig } from '../protocol';
 import { type StyleSettings, schemeForPreset } from './styles';
 import { DEFAULTS, headingMapOf, readBool, readEnum, readNumber, readString, stringArrayOr } from './values';
 
@@ -8,6 +8,7 @@ export { validateQuickSetting } from './values';
 export const SECTION = 'readMarkdown';
 
 export interface Settings extends StyleSettings {
+  language: PreviewLanguage;
   autoOpen: AutoOpen;
   scrollSync: boolean;
   sourceLineNumbers: boolean;
@@ -43,7 +44,10 @@ export interface Settings extends StyleSettings {
 export function getSettings(scope?: vscode.ConfigurationScope): Settings {
   const c = vscode.workspace.getConfiguration(SECTION, scope);
   const get = (key: keyof typeof DEFAULTS): unknown => c.get<unknown>(key);
+  const language = readEnum('preview.language', get('preview.language'));
+  const displayLanguage = /^(zh-cn|zh-hans)(-|$)/i.test(vscode.env.language) ? 'zh-cn' : 'en';
   return {
+    language: language === 'auto' ? displayLanguage : language,
     autoOpen: readEnum('preview.autoOpen', get('preview.autoOpen')),
     scrollSync: readBool('preview.scrollSync', get('preview.scrollSync')),
     sourceLineNumbers: readBool('preview.lineNumbers', get('preview.lineNumbers')),
@@ -93,6 +97,7 @@ export function getSettings(scope?: vscode.ConfigurationScope): Settings {
 
 export function toUiConfig(s: Settings): UiConfig {
   return {
+    language: s.language,
     navShow: s.navShow,
     navPosition: s.navPosition,
     navMaxDepth: s.navMaxDepth,

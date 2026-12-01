@@ -1,3 +1,5 @@
+import type * as vscode from 'vscode';
+
 // Parses the input of `readMarkdown.goToLine`. Pure: no `vscode` import, unit-tested.
 
 /** Accepts `42`, `42:7` or `42,7` like VS Code's Go to Line (the column is ignored); `:` may lead. */
@@ -13,7 +15,7 @@ export function parseLineInput(text: string, lineCount: number): number | undefi
 }
 
 /** The input box validation message, or undefined when the text is a line (an empty box shows no error). */
-export function lineInputError(text: string, lineCount: number): string | undefined {
+export function lineInputError(text: string, lineCount: number, l10n: Pick<typeof vscode.l10n, 't'>): string | undefined {
   if (text.trim() === '' || parseLineInput(text, lineCount) !== undefined) return undefined;
-  return `Type a line number between 1 and ${Math.max(lineCount, 1)}.`;
+  return l10n.t('Type a line number between 1 and {0}.', Math.max(lineCount, 1));
 }

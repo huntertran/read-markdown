@@ -5,6 +5,7 @@
 // bounds for VS Code's settings UI; test/unit/settingsValues.test.ts keeps all of them equal.
 import {
   AUTO_OPEN_MODES,
+  PREVIEW_LANGUAGES,
   CHANGES_MODES,
   HEADING_HIGHLIGHTS,
   MERMAID_LOOKS,
@@ -18,6 +19,7 @@ import type { HeadingMap } from './styles';
 
 /** Defaults of every setting `getSettings` reads, by key relative to `readMarkdown.`. */
 export const DEFAULTS = {
+  'preview.language': 'auto',
   'preview.autoOpen': 'off',
   'preview.scrollSync': true,
   'preview.lineNumbers': false,
@@ -66,6 +68,7 @@ export const DEFAULTS = {
 
 /** Enum settings and their allowed values (the lists live in protocol.ts). */
 export const ENUM_SETTINGS = {
+  'preview.language': PREVIEW_LANGUAGES,
   'preview.autoOpen': AUTO_OPEN_MODES,
   'nav.position': NAV_POSITIONS,
   'theme.preset': THEME_PRESETS,

@@ -193,11 +193,11 @@ describe('Preview webview shell', () => {
     const preview = await openPreview(vscode.Uri.joinPath(workspaceFolder(), 'other.md'));
     // A URI whose string form has characters `Uri.toString()` itself would have encoded, to exercise escapeAttr.
     const odd = { toString: () => 'file:///x&y"z<w' } as unknown as vscode.Uri;
-    const html = getWebviewHtml(preview.panel.webview, extensionUri, odd, true);
+    const html = getWebviewHtml(preview.panel.webview, extensionUri, odd, true, manager.settings.language);
     const body = /<body\b[^>]*>/.exec(html)?.[0];
     assert.ok(body);
     assert.ok(body.includes('data-uri="file:///x&amp;y&quot;z&lt;w"'), body);
-    // Exactly the two attributes of the shell, so the value did not break out of its quotes.
-    assert.deepEqual([...body.matchAll(/\s([a-z-]+)="/g)].map((m) => m[1]), ['data-uri', 'data-mermaid-src']);
+    // Exactly the expected attributes of the shell, so the value did not break out of its quotes.
+    assert.deepEqual([...body.matchAll(/\s([a-z0-9-]+)="/g)].map((m) => m[1]), ['data-l10n', 'data-uri', 'data-mermaid-src']);
   });
 });

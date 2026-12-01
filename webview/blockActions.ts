@@ -7,6 +7,7 @@
 // Layout, left to right:  [⋮⋮ handle] [rail actions…] [fold (headings only)] block
 // For a list, the rail also keeps clear of the list item grip (see listDrag.ts).
 // The handle is also the intended grip for drag-to-reorder.
+import * as l10n from '@vscode/l10n';
 import { itemGripLeft } from './listDrag';
 
 export interface BlockAction {
@@ -45,8 +46,8 @@ export function initBlockActions(root: HTMLElement): void {
   handle = document.createElement('button');
   handle.type = 'button';
   handle.className = 'rm-block-handle';
-  handle.title = 'Block actions';
-  handle.setAttribute('aria-label', 'Block actions');
+  handle.title = l10n.t('Block actions');
+  handle.setAttribute('aria-label', l10n.t('Block actions'));
   handle.setAttribute('aria-haspopup', 'menu');
   handle.setAttribute('aria-expanded', 'false');
   handle.append(gripIcon());

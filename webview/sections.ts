@@ -1,5 +1,6 @@
 // Wraps each top-level heading and the content after it (until the next heading of the same or
 // higher level) into a collapsible <section>.
+import * as l10n from '@vscode/l10n';
 import { REMOVED_SELECTOR } from './changes';
 
 const HEADING = /^H([1-6])$/;
@@ -86,8 +87,8 @@ function placeInSections(blocks: HTMLElement[], frag: ParentNode, stack: Section
     const fold = document.createElement('button');
     fold.className = 'rm-fold';
     fold.type = 'button';
-    fold.title = 'Collapse / expand section';
-    fold.setAttribute('aria-label', 'Collapse or expand section');
+    fold.title = l10n.t('Collapse / expand section');
+    fold.setAttribute('aria-label', l10n.t('Collapse or expand section'));
     fold.setAttribute('aria-expanded', 'true');
     child.prepend(fold);
 
