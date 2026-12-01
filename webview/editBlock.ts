@@ -17,6 +17,7 @@ interface Options {
   /** `docVersion` of the render currently shown (the one block line numbers refer to). */
   docVersion: () => number | undefined;
   render: (msg: RenderMessage) => void;
+  onClose?: () => void;
 }
 
 interface Session {
@@ -319,6 +320,7 @@ function close(): void {
     s.editor.replaceWith(s.block);
     invalidate();
   }
+  opts.onClose?.();
 }
 
 function showNotice(text: string | undefined): void {

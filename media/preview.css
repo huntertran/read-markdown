@@ -458,6 +458,11 @@ body.rm-nav-visible[data-nav-position='right'] #rm-settings {
   visibility: hidden;
 }
 
+/* The language picker only needs one row. Other tabs keep their shared height. */
+.rm-settings-panels:has(> #rm-settings-panel-language.rm-settings-panel-active) > :not(.rm-settings-panel-active) {
+  display: none;
+}
+
 .rm-settings-panel-active {
   visibility: visible;
 }

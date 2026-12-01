@@ -131,5 +131,7 @@
   "{0} of {1} tasks done": "共 {1} 项任务，已完成 {0} 项",
   "{0} of {1} tasks done, {2} in progress": "共 {1} 项任务，已完成 {0} 项，进行中 {2} 项",
   "{0}+Enter to save · Esc to cancel": "{0}+Enter 保存 · Esc 取消",
-  "“{0}” no matches": "未找到“{0}”"
+  "“{0}” no matches": "未找到“{0}”",
+  "Language": "语言",
+  "Preview language": "预览界面语言"
 }

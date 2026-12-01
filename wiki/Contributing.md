@@ -68,10 +68,10 @@ Code under `src/render/`, `src/diff/` and `src/config/styles.ts` has no `vscode`
 
 ## Translating the extension
 
-Read Markdown follows the VS Code display language. English messages are the fallback.
+The preview follows the VS Code display language until the reader chooses a language in the gear menu. Workbench contributions follow VS Code. English messages are the fallback.
 
 - For commands, settings and other contributions, reference `%key%` in `package.json` and add matching entries to `package.nls.json` (English) and `package.nls.<locale>.json`.
-- Use `vscode.l10n.t(...)` in the extension host and `@vscode/l10n` in the webview. VS Code selects the runtime bundle in `l10n/` and the preview receives the same bundle when it opens. Keep placeholders such as `{0}` in translated messages. Keep setting keys and option values language-independent.
+- Use `vscode.l10n.t(...)` in the extension host and `@vscode/l10n` in the webview. The preview uses the selected runtime bundle from `l10n/` on both sides. Keep placeholders such as `{0}` in translated messages. Keep setting keys and option values language-independent.
 - To try Simplified Chinese, enable the Chinese (Simplified) Language Pack, select `zh-cn` with **Configure Display Language**, reload and open a preview. Check the navigation filter, the layout and change settings, and their tooltips.
 
 ## Dependencies and the lockfile

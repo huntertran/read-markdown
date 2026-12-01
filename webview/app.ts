@@ -162,6 +162,14 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
 
   // ---- config ----------------------------------------------------------------------------
 
+  // A language change rebuilds this webview. Keep a block draft until its editor closes.
+  function refreshLanguage(): void {
+    if (!ui || ui.language === document.documentElement.lang || isEditing()) return;
+    setEditable(false, false);
+    patchState({ reopenLanguageSettings: !$('rm-settings').hidden });
+    post({ type: 'reloadLanguage' });
+  }
+
   function applyConfig(msg: Extract<ToWebview, { type: 'config' }>): void {
     const prev = ui;
     ui = msg.ui;
@@ -174,6 +182,7 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
     updateScheme();
     updateSettingsPanel(ui);
     setEditable(ui.editable, ui.editDoubleClick);
+    refreshLanguage();
     setBlockActionsEnabled(ui.editable);
     setListDragEnabled(ui.editable);
     setSourceLines(ui.sourceLineNumbers);
@@ -579,7 +588,7 @@ export function startPreview(stages: RenderStages = RENDER_STAGES): void {
     placement: 'menu',
     run: (block) => post({ type: 'showSource', line: Number(block.dataset.line) }),
   });
-  initBlockEdit({ content, docVersion: () => lastRender?.docVersion, render: renderContent });
+  initBlockEdit({ content, docVersion: () => lastRender?.docVersion, render: renderContent, onClose: refreshLanguage });
   initListDrag({ content, docVersion: () => lastRender?.docVersion, isBusy: isEditing });
   initTableResize(content);
   initSettingsPanel($('rm-settings'), $('rm-open-settings'));

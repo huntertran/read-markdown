@@ -54,6 +54,7 @@ async function writeAll(entries: ReadonlyArray<readonly [string, unknown]>): Pro
  * `DEFAULTS` makes a new setting without a row here a type error.
  */
 const CASES: Record<SettingKey, { field: keyof Settings; value: unknown }> = {
+  'preview.language': { field: 'language', value: 'zh-cn' },
   'preview.autoOpen': { field: 'autoOpen', value: 'beside' },
   'preview.scrollSync': { field: 'scrollSync', value: false },
   'preview.lineNumbers': { field: 'sourceLineNumbers', value: true },
@@ -104,6 +105,7 @@ const CASES: Record<SettingKey, { field: keyof Settings; value: unknown }> = {
 function defaultSettings(overrides: Partial<Record<SettingKey, unknown>> = {}): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const key of KEYS) out[CASES[key].field] = key in overrides ? overrides[key] : DEFAULTS[key];
+  if (out.language === 'auto') out.language = vscode.env.language.toLowerCase() === 'zh-cn' ? 'zh-cn' : 'en';
   return out;
 }
 

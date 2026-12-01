@@ -383,6 +383,19 @@ describe('webview entry point', () => {
       assert.deepEqual(vscode.postedOfType('needBaseline'), []);
     });
 
+    it('waits for an unsaved block to close before reloading its preview language', () => {
+      const textarea = openEditor();
+      textarea.value = 'Draft text';
+      send(configMessage({ editable: true, language: 'zh-cn' }));
+      assert.equal(vscode.postedOfType('reloadLanguage').length, 0);
+      assert.equal((one('textarea.rm-edit-input') as HTMLTextAreaElement).value, 'Draft text');
+      click(one('button.rm-edit-save'));
+      const [edit] = vscode.postedOfType('editBlock');
+      assert.equal(edit.text, 'Draft text');
+      send({ type: 'editResult', start: edit.start, end: edit.end, ok: true });
+      assert.equal(vscode.postedOfType('reloadLanguage').length, 1);
+    });
+
     it('routes editResult to the open editor', () => {
       const textarea = openEditor();
       textarea.value = 'First paragraph, changed.';

@@ -1,9 +1,10 @@
 import * as path from 'node:path';
+import * as l10n from '@vscode/l10n';
 import * as vscode from 'vscode';
 import { assertNever } from '../assertNever';
 import { applyBlockEdit, moveListItemEdit, readBlock, toggleTask } from '../edit/blockEdit';
 import { EditController } from '../edit/editController';
-import type { FromWebview } from '../protocol';
+import type { FromWebview, PreviewLanguage } from '../protocol';
 import { blockStartFor, countOccurrences, searchTermFromSelection } from '../sync/selection';
 import { EchoWindow } from '../sync/scrollEcho';
 import { getWebviewHtml } from './html';
@@ -19,6 +20,7 @@ export const PREVIEW_VIEW_TYPE = 'readMarkdown.preview';
 export class PreviewPanel implements vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
   private disposed = false;
+  private shellLanguage!: PreviewLanguage;
   /** Set while hidden; VS Code may wrongly re-show a closed find widget when the panel returns. */
   private findMayBeStale = false;
   /** Started when the host scrolls the webview: its scroll messages are ignored meanwhile (no feedback loop). */
@@ -134,13 +136,7 @@ export class PreviewPanel implements vscode.Disposable {
       light: vscode.Uri.joinPath(ext, 'media', 'icon-light.svg'),
       dark: vscode.Uri.joinPath(ext, 'media', 'icon-dark.svg'),
     };
-    this.updateTitle();
-    this.panel.webview.html = getWebviewHtml(
-      this.panel.webview,
-      ext,
-      this.document.uri,
-      this.manager.settings.allowRemoteContent,
-    );
+    this.writeShell();
   }
 
   /**
@@ -151,16 +147,23 @@ export class PreviewPanel implements vscode.Disposable {
   reloadWebview(): void {
     if (this.disposed) return;
     this.renderer.reload();
+    this.writeShell();
+  }
+
+  private writeShell(): void {
+    this.updateTitle();
+    this.shellLanguage = this.manager.settings.language;
     this.panel.webview.html = getWebviewHtml(
       this.panel.webview,
       this.manager.extensionUri,
       this.document.uri,
       this.manager.settings.allowRemoteContent,
+      this.shellLanguage,
     );
   }
 
   private updateTitle(): void {
-    if (this.kind === 'panel') this.panel.title = vscode.l10n.t('Preview {0}', path.basename(this.document.uri.path));
+    if (this.kind === 'panel') this.panel.title = l10n.t('Preview {0}', path.basename(this.document.uri.path));
   }
 
   // ---- rendering -------------------------------------------------------------------------
@@ -300,6 +303,9 @@ export class PreviewPanel implements vscode.Disposable {
           await this.sendConfig();
           throw e;
         }
+        break;
+      case 'reloadLanguage':
+        if (this.shellLanguage !== this.manager.settings.language) this.reloadWebview();
         break;
       case 'openSettings':
         await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:huntertran.read-markdown');

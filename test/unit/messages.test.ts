@@ -21,6 +21,7 @@ const VALID: { [K in FromWebview['type']]: Extract<FromWebview, { type: K }>[] }
     { type: 'updateSetting', key: 'theme.preset', value: 'sepia' },
     { type: 'updateSetting', key: 'nav.width', value: '' },
   ],
+  reloadLanguage: [{ type: 'reloadLanguage' }],
   openSettings: [{ type: 'openSettings' }],
   copy: [
     { type: 'copy', text: 'const a = 1;' },

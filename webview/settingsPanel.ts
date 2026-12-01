@@ -72,6 +72,20 @@ export interface Section {
 
 export const SECTIONS: Section[] = [
   {
+    id: 'language',
+    title: l10n.t('Language'),
+    icon: '<circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.6" ry="6"/><path d="M2 8h12"/>',
+    controls: [
+      {
+        kind: 'select',
+        key: 'preview.language',
+        label: l10n.t('Preview language'),
+        options: [['en', 'English'], ['zh-cn', '简体中文']],
+        get: (c) => c.language,
+      },
+    ],
+  },
+  {
     id: 'appearance',
     title: l10n.t('Appearance'),
     icon: '<path d="M3 13 7 3h2l4 10M5 9h6"/>',
@@ -298,9 +312,17 @@ export function initSettingsPanel(container: HTMLElement, toggle: HTMLElement): 
   more.addEventListener('click', () => post({ type: 'openSettings' }));
   panel.append(more);
 
+  if (getState().reopenLanguageSettings) {
+    patchState({ reopenLanguageSettings: undefined });
+    select(0);
+    panel.hidden = false;
+    tabPanels[0].querySelector('select')?.focus({ preventScroll: true });
+  }
+
   toggle.addEventListener('click', (e) => {
     e.stopPropagation();
     panel.hidden = !panel.hidden;
+    if (!panel.hidden) select(0);
   });
   document.addEventListener('click', (e) => {
     if (!panel.hidden && !panel.contains(e.target as Node)) panel.hidden = true;

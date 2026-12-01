@@ -75,5 +75,7 @@
   "changes.mode.off": "隐藏更改。",
   "tasks.agentProgress.description": "跟随 AI 助手执行计划：以 `- [/]`（也支持 `[~]` 和 `[-]`）标记的进行中任务会显示动态标签；预览滚动到刚开始的步骤，完成时短暂高亮。关闭时，`[/]` 与 GitHub 中一样显示为普通文本。",
   "tasks.progress.description": "显示任务进度条（已完成、进行中、待处理），并在大纲标题旁显示已完成数和总数。仅在开启 `#readMarkdown.tasks.agentProgress#` 时生效。",
-  "security.allowRemoteContent.description": "允许预览加载远程（`https:`）图片和媒体，包括文档 CSS 请求的资源。关闭后，只显示工作区、文档所在文件夹和 `data:` URI 中的图片与媒体，避免打开文档时暴露 IP 地址或访问行为。远程样式表和字体始终会被阻止，包括文档或自定义 CSS 中的 `@import url(https://…)`。设置会立即应用于已打开的预览；重新加载时会丢弃预览内尚未保存的内容块编辑。只有受信任的工作区才能更改此设置。"
+  "security.allowRemoteContent.description": "允许预览加载远程（`https:`）图片和媒体，包括文档 CSS 请求的资源。关闭后，只显示工作区、文档所在文件夹和 `data:` URI 中的图片与媒体，避免打开文档时暴露 IP 地址或访问行为。远程样式表和字体始终会被阻止，包括文档或自定义 CSS 中的 `@import url(https://…)`。设置会立即应用于已打开的预览；重新加载时会丢弃预览内尚未保存的内容块编辑。只有受信任的工作区才能更改此设置。",
+  "preview.language.description": "Read Markdown 预览界面的语言。默认跟随 VS Code 显示语言。",
+  "preview.language.auto": "跟随 VS Code"
 }

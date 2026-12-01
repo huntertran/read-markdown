@@ -180,6 +180,15 @@
     "configuration": {
       "title": "Read Markdown",
       "properties": {
+        "readMarkdown.preview.language": {
+          "type": "string",
+          "scope": "application",
+          "enum": ["auto", "en", "zh-cn"],
+          "enumItemLabels": ["%preview.language.auto%", "English", "简体中文"],
+          "default": "auto",
+          "description": "%preview.language.description%",
+          "order": 0
+        },
         "readMarkdown.preview.replaceDefault": {
           "type": "boolean",
           "default": false,
