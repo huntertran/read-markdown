@@ -11,8 +11,9 @@ export interface Heading {
 
 // Every enum setting is one `as const` list with its type derived from it. The lists must equal the
 // `enum` of the matching setting in package.json (test/unit/settingsValues.test.ts checks that).
-export const PREVIEW_LANGUAGES = ['auto', 'en', 'zh-cn'] as const;
-export type PreviewLanguage = Exclude<(typeof PREVIEW_LANGUAGES)[number], 'auto'>;
+export const PREVIEW_LOCALES = ['en', 'de', 'es', 'fr-ca', 'vi', 'ja', 'zh-cn'] as const;
+export const PREVIEW_LANGUAGES = ['auto', ...PREVIEW_LOCALES] as const;
+export type PreviewLanguage = (typeof PREVIEW_LOCALES)[number];
 
 export const AUTO_OPEN_MODES = ['off', 'beside', 'active'] as const;
 export type AutoOpen = (typeof AUTO_OPEN_MODES)[number];

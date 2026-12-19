@@ -1,6 +1,5 @@
 import * as path from 'node:path';
-import * as l10n from '@vscode/l10n';
-import { previewBundle } from './html';
+import * as previewL10n from '@vscode/l10n';
 import * as vscode from 'vscode';
 import { CustomCssProvider } from '../config/customCss';
 import { type Settings, getSettings, toUiConfig, updateSetting, validateQuickSetting } from '../config/settings';
@@ -10,6 +9,7 @@ import { type RenderOptions, type RenderResult, createMarkdownRenderer } from '.
 import { createGitBaseline } from '../scm/vscodeGit';
 import { EditorScrollGuard } from '../sync/scrollEcho';
 import { lineInputError, parseLineInput } from './goToLine';
+import { previewBundle } from './html';
 import { isRestorableScheme, uriScheme } from './messages';
 import { LinkOpener, outsideTargetPrompt } from './linkOpener';
 import { pathContextFor, toUri } from './pathContext';
@@ -42,11 +42,11 @@ export class PreviewManager implements vscode.Disposable {
   private readonly editorScroll = new EditorScrollGuard<vscode.TextEditor>();
   private readonly autoOpened = new Set<string>();
   private readonly links = new LinkOpener({
-    l10n: l10n,
+    l10n: vscode.l10n,
     pathContext: (from) => pathContextFor(from),
     toUri,
     confirm: async (target) => {
-      const { message, detail, accept } = outsideTargetPrompt(target, l10n);
+      const { message, detail, accept } = outsideTargetPrompt(target, vscode.l10n);
       return (await vscode.window.showWarningMessage(message, { modal: true, detail }, accept)) === accept;
     },
     stat: async (target) => {
@@ -69,13 +69,14 @@ export class PreviewManager implements vscode.Disposable {
   private active: PreviewPanel | undefined;
   settings: Settings = getSettings();
 
-  private configureLanguage() {
-    l10n.config({ contents: previewBundle(this.settings.language) ?? {} });
-    return createMarkdownRenderer(l10n);
+  // Only the HTML shell and Markdown renderer share this bundle. Native UI follows VS Code.
+  private configurePreviewLanguage() {
+    previewL10n.config({ contents: previewBundle(this.settings.language) ?? {} });
+    return createMarkdownRenderer(previewL10n);
   }
 
   constructor(readonly extensionUri: vscode.Uri) {
-    this.renderer = this.configureLanguage();
+    this.renderer = this.configurePreviewLanguage();
     this.customCss.configure(this.settings.customCssFiles, this.settings.customCssInline);
     this.seedTopLines(vscode.window.visibleTextEditors);
     this.disposables.push(
@@ -164,7 +165,7 @@ export class PreviewManager implements vscode.Disposable {
     const document = await vscode.workspace.openTextDocument(uri);
     const panel = vscode.window.createWebviewPanel(
       PREVIEW_VIEW_TYPE,
-      l10n.t('Preview {0}', path.basename(uri.path)),
+      vscode.l10n.t('Preview {0}', path.basename(uri.path)),
       { viewColumn: column, preserveFocus },
       { enableScripts: true, enableFindWidget: true, retainContextWhenHidden: true },
     );
@@ -213,7 +214,7 @@ export class PreviewManager implements vscode.Disposable {
   private onConfigChanged(): void {
     const prev = this.settings;
     this.settings = getSettings();
-    if (prev.language !== this.settings.language) this.renderer = this.configureLanguage();
+    if (prev.language !== this.settings.language) this.renderer = this.configurePreviewLanguage();
     this.customCss.configure(this.settings.customCssFiles, this.settings.customCssInline);
     // The CSP is part of the page, so a change needs a new page. It also covers a workspace turning trusted
     // (the effective value changes). The reload makes each panel send `ready`, which re-sends config and content.
@@ -249,9 +250,9 @@ export class PreviewManager implements vscode.Disposable {
     const reason = error instanceof Error ? error.message : String(error);
     const stale = /not a registered configuration/i.test(reason);
     const text = stale
-      ? l10n.t('Read Markdown: could not save "{0}" because VS Code has not loaded this version\'s settings yet. Reload the window to finish the update.', key)
-      : l10n.t('Read Markdown: could not save "{0}": {1}', key, reason);
-    const reload = l10n.t('Reload Window');
+      ? vscode.l10n.t('Read Markdown: could not save "{0}" because VS Code has not loaded this version\'s settings yet. Reload the window to finish the update.', key)
+      : vscode.l10n.t('Read Markdown: could not save "{0}": {1}', key, reason);
+    const reload = vscode.l10n.t('Reload Window');
     void vscode.window.showErrorMessage(text, ...(stale ? [reload] : [])).then((choice) => {
       if (choice === reload) void vscode.commands.executeCommand('workbench.action.reloadWindow');
     });
@@ -312,10 +313,10 @@ export class PreviewManager implements vscode.Disposable {
     if (!panel) return;
     const count = panel.lineCount;
     const text = await vscode.window.showInputBox({
-      title: l10n.t('Go to Line'),
-      prompt: l10n.t('Line number (1–{0})', Math.max(count, 1)),
-      placeHolder: l10n.t('Line number'),
-      validateInput: (value) => lineInputError(value, count, l10n),
+      title: vscode.l10n.t('Go to Line'),
+      prompt: vscode.l10n.t('Line number (1–{0})', Math.max(count, 1)),
+      placeHolder: vscode.l10n.t('Line number'),
+      validateInput: (value) => lineInputError(value, count, vscode.l10n),
     });
     if (text === undefined) return;
     const line = parseLineInput(text, panel.lineCount);

@@ -15,6 +15,7 @@ esbuild.mjs
 .claude/**
 media/marketplace-icon.svg
 plan/**
+AGENTS.md
 CLAUDE.md
 docs/**
 wiki/**

@@ -140,6 +140,34 @@ describe('Preview webview shell', () => {
     }
   });
 
+  it('keeps the workbench language for the tab while switching preview languages', async () => {
+    const config = vscode.workspace.getConfiguration('readMarkdown');
+    const key = 'preview.language';
+    const original = config.inspect<string>(key)?.globalValue;
+    const title = vscode.l10n.t('Preview {0}', 'other.md');
+    try {
+      const preview = await openPreview(vscode.Uri.joinPath(workspaceFolder(), 'other.md'));
+      for (const [language, filter, summary] of [
+        ['fr-ca', 'Filtrer les titres', 'Métadonnées'],
+        ['es', 'Filtrar títulos', 'Metadatos'],
+        ['vi', 'Lọc tiêu đề', 'Siêu dữ liệu đầu tệp'],
+        ['ja', '見出しをフィルター', 'フロントマター'],
+        ['de', 'Überschriften filtern', 'Metadaten'],
+        ['zh-cn', '筛选标题', '文档头部元数据'],
+        ['en', 'Filter headings', 'Front matter'],
+      ]) {
+        await config.update(key, language, vscode.ConfigurationTarget.Global);
+        await waitFor(() => preview.panel.webview.html.includes(`<html lang="${language}">`), `the ${language} shell`);
+        assert.ok(preview.panel.webview.html.includes(`placeholder="${filter}"`), language);
+        const rendered = manager.render('---\ntitle: Example\n---\nBody', { mermaid: false });
+        assert.ok(rendered.html.includes(`<summary>${summary}</summary>`), language);
+        assert.equal(preview.panel.title, title);
+      }
+    } finally {
+      await config.update(key, original, vscode.ConfigurationTarget.Global);
+    }
+  });
+
   it('limits localResourceRoots to the extension media, the document folder and the workspace', async () => {
     const workspace = workspaceFolder();
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-shell-'));

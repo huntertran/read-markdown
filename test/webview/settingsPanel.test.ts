@@ -301,10 +301,12 @@ describe('settings panel', () => {
         toggle.click();
         assert.deepEqual(selectedIndex(), [0]);
         const picker = panels()[0].querySelector('select')!;
-        assert.deepEqual([...picker.options].map((o) => o.text), ['English', '简体中文']);
-        picker.value = 'zh-cn';
-        picker.dispatchEvent(new window.Event('change'));
-        assert.deepEqual(vscode.posted.at(-1), { type: 'updateSetting', key: 'preview.language', value: 'zh-cn' });
+        assert.deepEqual([...picker.options].map((o) => o.text), ['English', 'Deutsch', 'Español', 'Français (Canada)', 'Tiếng Việt', '日本語', '简体中文']);
+        for (const value of ['de', 'es', 'fr-ca', 'vi', 'ja', 'zh-cn', 'en']) {
+          picker.value = value;
+          picker.dispatchEvent(new window.Event('change'));
+          assert.deepEqual(vscode.posted.at(-1), { type: 'updateSetting', key: 'preview.language', value });
+        }
       });
 
       it('restores the saved tab, and falls back to the first one for an unknown id', () => {

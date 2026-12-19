@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { AutoOpen, ChangesMode, MermaidLook, MermaidTheme, NavPosition, PreviewLanguage, UiConfig } from '../protocol';
 import { type StyleSettings, schemeForPreset } from './styles';
-import { DEFAULTS, headingMapOf, readBool, readEnum, readNumber, readString, stringArrayOr } from './values';
+import { DEFAULTS, headingMapOf, previewLanguageFor, readBool, readEnum, readNumber, readString, stringArrayOr } from './values';
 
 export { validateQuickSetting } from './values';
 
@@ -45,9 +45,8 @@ export function getSettings(scope?: vscode.ConfigurationScope): Settings {
   const c = vscode.workspace.getConfiguration(SECTION, scope);
   const get = (key: keyof typeof DEFAULTS): unknown => c.get<unknown>(key);
   const language = readEnum('preview.language', get('preview.language'));
-  const displayLanguage = /^(zh-cn|zh-hans)(-|$)/i.test(vscode.env.language) ? 'zh-cn' : 'en';
   return {
-    language: language === 'auto' ? displayLanguage : language,
+    language: language === 'auto' ? previewLanguageFor(vscode.env.language) : language,
     autoOpen: readEnum('preview.autoOpen', get('preview.autoOpen')),
     scrollSync: readBool('preview.scrollSync', get('preview.scrollSync')),
     sourceLineNumbers: readBool('preview.lineNumbers', get('preview.lineNumbers')),

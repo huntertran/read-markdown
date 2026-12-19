@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { type Settings, SECTION, getSettings, updateSetting } from '../../src/config/settings';
-import { DEFAULTS, ENUM_SETTINGS, NUMBER_SETTINGS } from '../../src/config/values';
+import { DEFAULTS, ENUM_SETTINGS, NUMBER_SETTINGS, previewLanguageFor } from '../../src/config/values';
 import type { PreviewManager } from '../../src/preview/previewManager';
 import type { PreviewPanel } from '../../src/preview/previewPanel';
 import type { ToWebview } from '../../src/protocol';
@@ -105,7 +105,7 @@ const CASES: Record<SettingKey, { field: keyof Settings; value: unknown }> = {
 function defaultSettings(overrides: Partial<Record<SettingKey, unknown>> = {}): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const key of KEYS) out[CASES[key].field] = key in overrides ? overrides[key] : DEFAULTS[key];
-  if (out.language === 'auto') out.language = vscode.env.language.toLowerCase() === 'zh-cn' ? 'zh-cn' : 'en';
+  if (out.language === 'auto') out.language = previewLanguageFor(vscode.env.language);
   return out;
 }
 

@@ -3,3 +3,6 @@ dist/
 out/
 .vscode-test/
 *.vsix
+# Generated aliases for VS Code's French language pack
+/package.nls.fr.json
+/l10n/bundle.l10n.fr.json

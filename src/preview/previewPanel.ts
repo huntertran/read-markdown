@@ -1,5 +1,4 @@
 import * as path from 'node:path';
-import * as l10n from '@vscode/l10n';
 import * as vscode from 'vscode';
 import { assertNever } from '../assertNever';
 import { applyBlockEdit, moveListItemEdit, readBlock, toggleTask } from '../edit/blockEdit';
@@ -163,7 +162,7 @@ export class PreviewPanel implements vscode.Disposable {
   }
 
   private updateTitle(): void {
-    if (this.kind === 'panel') this.panel.title = l10n.t('Preview {0}', path.basename(this.document.uri.path));
+    if (this.kind === 'panel') this.panel.title = vscode.l10n.t('Preview {0}', path.basename(this.document.uri.path));
   }
 
   // ---- rendering -------------------------------------------------------------------------
@@ -312,7 +311,7 @@ export class PreviewPanel implements vscode.Disposable {
         break;
       case 'copy':
         await vscode.env.clipboard.writeText(m.text);
-        void vscode.window.setStatusBarMessage('$(check) Copied to clipboard', 2000);
+        void vscode.window.setStatusBarMessage(`$(check) ${vscode.l10n.t('Copied to clipboard')}`, 2000);
         break;
       case 'showSource':
         await this.manager.showSource(this, m.line);

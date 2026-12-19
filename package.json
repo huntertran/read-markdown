@@ -183,8 +183,8 @@
         "readMarkdown.preview.language": {
           "type": "string",
           "scope": "application",
-          "enum": ["auto", "en", "zh-cn"],
-          "enumItemLabels": ["%preview.language.auto%", "English", "简体中文"],
+          "enum": ["auto", "en", "de", "es", "fr-ca", "vi", "ja", "zh-cn"],
+          "enumItemLabels": ["%preview.language.auto%", "English", "Deutsch", "Español", "Français (Canada)", "Tiếng Việt", "日本語", "简体中文"],
           "default": "auto",
           "description": "%preview.language.description%",
           "order": 0
@@ -599,7 +599,7 @@
   },
   "dependencies": {
     "@vscode/l10n": "^0.0.18",
-    "dompurify": "^3.4.18",
+    "dompurify": "^3.5.0",
     "highlight.js": "^11.12.0",
     "markdown-it": "^15.0.3",
     "markdown-it-footnote": "^4.0.0",
@@ -628,7 +628,7 @@
   "overrides": {
     "diff": "^9.0.0",
     "glob": "^14.0.6",
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.10",
     "serialize-javascript": "^7.1.4"
   }
 }

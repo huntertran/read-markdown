@@ -72,7 +72,8 @@ The preview follows the VS Code display language until the reader chooses a lang
 
 - For commands, settings and other contributions, reference `%key%` in `package.json` and add matching entries to `package.nls.json` (English) and `package.nls.<locale>.json`.
 - Use `vscode.l10n.t(...)` in the extension host and `@vscode/l10n` in the webview. The preview uses the selected runtime bundle from `l10n/` on both sides. Keep placeholders such as `{0}` in translated messages. Keep setting keys and option values language-independent.
-- To try Simplified Chinese, enable the Chinese (Simplified) Language Pack, select `zh-cn` with **Configure Display Language**, reload and open a preview. Check the navigation filter, the layout and change settings, and their tooltips.
+- The build copies the two `fr-ca` translation files to `fr` for VS Code’s French language pack. Edit only the `fr-ca` sources.
+- To test a translation, select the language in the preview’s globe tab. Check the navigation filter, settings and tooltips. Use **Configure Display Language** to test commands and dialogs separately.
 
 ## Dependencies and the lockfile
 

@@ -7,7 +7,7 @@ VS Code extension ("Read Markdown", id `huntertran.read-markdown`): a reading-fo
 ## Commands
 
 ```bash
-npm run build          # esbuild: dist/extension.js + dist/media/main.js, copies mermaid.min.js to dist/media
+npm run build          # esbuild bundles dist/extension.js, dist/media/main.js and dist/media/mermaid.min.js
 npm run watch          # rebuild on change
 npm run check-types    # tsc for ALL projects: root tsconfig (src, test), webview/tsconfig.json, test/webview/tsconfig.json
 npm run lint           # eslint (flat config, type-aware via projectService); no-floating-promises/no-misused-promises are errors

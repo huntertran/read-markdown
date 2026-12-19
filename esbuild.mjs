@@ -1,5 +1,5 @@
 import * as esbuild from 'esbuild';
-import { copyFile, mkdir, readdir } from 'node:fs/promises';
+import { copyFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const production = process.argv.includes('--production');
@@ -28,9 +28,18 @@ const common = {
   plugins: [logPlugin],
 };
 
-async function copyAssets() {
-  await mkdir('dist/media', { recursive: true });
-  await copyFile('node_modules/mermaid/dist/mermaid.min.js', 'dist/media/mermaid.min.js');
+// Mermaid's prebuilt script embeds its own DOMPurify. Bundle the module entry so the
+// lazy-loaded diagram script uses the same locked sanitizer version as the preview.
+async function buildMermaid() {
+  await esbuild.build({
+    stdin: { contents: "import mermaid from 'mermaid'; window.mermaid = mermaid;", resolveDir: process.cwd() },
+    outfile: 'dist/media/mermaid.min.js',
+    bundle: true,
+    minify: true,
+    platform: 'browser',
+    format: 'iife',
+    target: 'chrome120',
+  });
 }
 
 async function listTests(dir) {
@@ -55,7 +64,12 @@ async function main() {
     return;
   }
 
-  await copyAssets();
+  // VS Code's French language pack requests "fr". Keep one Canadian French source for both locales.
+  await Promise.all([
+    buildMermaid(),
+    copyFile('package.nls.fr-ca.json', 'package.nls.fr.json'),
+    copyFile('l10n/bundle.l10n.fr-ca.json', 'l10n/bundle.l10n.fr.json'),
+  ]);
   const contexts = await Promise.all([
     esbuild.context({
       ...common,

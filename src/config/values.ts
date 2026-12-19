@@ -5,14 +5,16 @@
 // bounds for VS Code's settings UI; test/unit/settingsValues.test.ts keeps all of them equal.
 import {
   AUTO_OPEN_MODES,
-  PREVIEW_LANGUAGES,
   CHANGES_MODES,
   HEADING_HIGHLIGHTS,
   MERMAID_LOOKS,
   MERMAID_THEMES,
   NAV_POSITIONS,
+  PREVIEW_LANGUAGES,
+  PREVIEW_LOCALES,
   QUICK_SETTING_KEYS,
   THEME_PRESETS,
+  type PreviewLanguage,
   type QuickSettingKey,
 } from '../protocol';
 import type { HeadingMap } from './styles';
@@ -158,6 +160,15 @@ export function headingMapOf(value: unknown): HeadingMap {
 
 export function readEnum<K extends EnumSettingKey>(key: K, value: unknown): EnumValue<K> {
   return oneOf(value, ENUM_SETTINGS[key] as readonly EnumValue<K>[], DEFAULTS[key] as EnumValue<K>);
+}
+
+/** Match regional VS Code locales without treating Traditional Chinese as Simplified. */
+export function previewLanguageFor(displayLanguage: string): PreviewLanguage {
+  const locale = displayLanguage.toLowerCase();
+  if (/^zh-(cn|hans)(-|$)/.test(locale)) return 'zh-cn';
+  const base = locale.split('-')[0];
+  if (base === 'fr') return 'fr-ca';
+  return oneOf(base, PREVIEW_LOCALES, 'en');
 }
 
 export function readNumber(key: NumberSettingKey, value: unknown): number {

@@ -1,12 +1,19 @@
 import { randomBytes } from 'node:crypto';
 import * as vscode from 'vscode';
 import * as l10n from '@vscode/l10n';
+import de from '../../l10n/bundle.l10n.de.json';
+import es from '../../l10n/bundle.l10n.es.json';
+import frCa from '../../l10n/bundle.l10n.fr-ca.json';
+import ja from '../../l10n/bundle.l10n.ja.json';
+import vi from '../../l10n/bundle.l10n.vi.json';
 import zhCn from '../../l10n/bundle.l10n.zh-cn.json';
 import type { PreviewLanguage } from '../protocol';
 import { buildCsp } from './csp';
 
+const BUNDLES = { en: undefined, de, es, 'fr-ca': frCa, vi, ja, 'zh-cn': zhCn } satisfies Record<PreviewLanguage, Record<string, string> | undefined>;
+
 export function previewBundle(language: PreviewLanguage) {
-  return language === 'zh-cn' ? zhCn : undefined;
+  return BUNDLES[language];
 }
 
 function escapeAttr(s: string): string {

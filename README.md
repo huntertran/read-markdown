@@ -1,7 +1,11 @@
 # Read Markdown
 
 A reading-focused Markdown preview for VS Code, built for the long documents AI coding agents generate
-(plans, specs, reports). The preview initially follows your VS Code display language. Open the gear menu and use the first tab (the globe) to switch between English and 简体中文. The choice applies to all previews. An open block edit keeps its draft and switches language after you save or cancel.
+(plans, specs, reports).
+
+Open **⚙ → 🌐** in the preview to choose English, Deutsch, Español, Français (Canada), Tiếng Việt, 日本語, or 简体中文.
+The choice applies to all previews. If you’re editing a block, its preview switches after you save or cancel.
+VS Code commands and dialogs keep the workbench language.
 
 ![Jumping through a long document with the outline, filtering headings and folding sections](docs/images/outline.gif)
 
@@ -121,6 +125,7 @@ All settings live under `readMarkdown.*`. Search "Read Markdown" in the Settings
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| `preview.language` | `auto` | Follow VS Code or choose `en`, `de`, `es`, `fr-ca`, `vi`, `ja`, or `zh-cn`. French uses Canadian French. Unsupported display languages fall back to English. |
 | `nav.show` / `nav.position` / `nav.maxDepth` / `nav.width` | `true` / `left` / `3` / `260` | Quick navigation |
 | `theme.preset` | `vscode` | `vscode`, `light`, `dark`, `sepia`, `high-contrast` |
 | `body.fontFamily`, `body.fontSize`, `body.lineHeight`, `body.maxWidth` | system, 15, 1.65, 860 | Body text |
