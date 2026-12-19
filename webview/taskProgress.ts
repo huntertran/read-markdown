@@ -3,6 +3,7 @@
 // "working" label. This module adds what needs the previous render: a "just done" flash when an
 // in-progress step is checked, following newly started steps, plus the progress bar and the
 // per-heading counts shown in the outline.
+import * as l10n from '@vscode/l10n';
 import { getState, patchState } from './api';
 import { REMOVED_SELECTOR } from './changes';
 import { expandTo } from './sections';
@@ -60,7 +61,7 @@ function following(): boolean {
 function syncFollowButton(visible: boolean): void {
   followButton.hidden = !visible;
   const on = following();
-  const label = on ? 'Stop following steps in progress' : 'Follow steps in progress';
+  const label = on ? l10n.t('Stop following steps in progress') : l10n.t('Follow steps in progress');
   followButton.title = label;
   followButton.setAttribute('aria-pressed', String(on));
 }
@@ -165,7 +166,9 @@ function updateBar(c: TaskCounts | undefined): void {
   bar.style.setProperty('--rm-task-active', `${(c.active / c.total) * 100}%`);
   bar.setAttribute('aria-valuemax', String(c.total));
   bar.setAttribute('aria-valuenow', String(c.done));
-  const text = `${c.done} of ${c.total} done` + (c.active ? ` · ${c.active} in progress` : '');
+  const text = c.active
+    ? l10n.t('{0} of {1} done · {2} in progress', c.done, c.total, c.active)
+    : l10n.t('{0} of {1} done', c.done, c.total);
   bar.setAttribute('aria-valuetext', text);
   bar.title = text;
 }

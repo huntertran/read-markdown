@@ -4,6 +4,7 @@
     "lib": ["ES2022"],
     "module": "preserve",
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "types": ["node", "mocha"],
     "strict": true,
     "noUnusedLocals": true,

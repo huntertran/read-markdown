@@ -171,6 +171,7 @@ export function usePreview(options: PreviewOptions = {}): PreviewHandle {
     rangeProto.getBoundingClientRect = () => ({ top: 100, bottom: 120, left: 0, right: 0, x: 0, y: 100, width: 0, height: 20 });
 
     // The real shell: head styles the config writes into, then the body.
+    document.documentElement.lang = 'en';
     const shell = new window.DOMParser().parseFromString(shellHtml(), 'text/html');
     for (const style of shell.head.querySelectorAll('style[id]')) document.head.append(document.importNode(style, true));
     for (const attr of shell.body.attributes) document.body.setAttribute(attr.name, attr.value);
@@ -238,6 +239,7 @@ export function usePreview(options: PreviewOptions = {}): PreviewHandle {
 // ---- messages ----------------------------------------------------------------------------------
 
 export const UI_DEFAULTS: UiConfig = {
+  language: 'en',
   navShow: true,
   navPosition: 'left',
   navMaxDepth: 6,

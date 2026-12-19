@@ -160,6 +160,8 @@ export class RenderCoordinator {
   reload(): void {
     if (this.disposed) return;
     this.ready = false;
+    this.renderSeq++;
+    this.originalRender = undefined;
     this.baselineSync.forget();
     this.clearTimer();
   }

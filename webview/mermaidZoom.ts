@@ -8,6 +8,7 @@
 // Full screen: an overlay over the whole preview (webviews may not use the Fullscreen API) showing a
 // copy of the SVG fitted to the window; any wheel zooms, dragging always pans, Escape closes. The copy
 // is refreshed when the diagram re-renders (typing, theme change).
+import * as l10n from '@vscode/l10n';
 import { REMOVED_SELECTOR } from './changes';
 
 interface View {
@@ -169,9 +170,9 @@ function makeToolbar(box: HTMLElement, resetTitle: string, extra: [string, strin
   level.className = 'rm-zoom-level';
   levelOf.set(box, level);
   bar.append(
-    button(['out', '−', 'Zoom out (−)']),
+    button(['out', '−', l10n.t('Zoom out (−)')]),
     level,
-    button(['in', '+', 'Zoom in (+)']),
+    button(['in', '+', l10n.t('Zoom in (+)')]),
     button(['reset', '⟲', resetTitle]),
     ...extra.map(button),
   );
@@ -208,11 +209,11 @@ export function decorateDiagrams(root: HTMLElement): void {
     viewOf.set(pre, view);
     if (!svgOf(pre)) return;
     pre.tabIndex = 0;
-    pre.setAttribute('aria-label', 'Diagram. Plus and minus zoom, arrow keys pan, 0 resets, F opens full screen.');
+    pre.setAttribute('aria-label', l10n.t('Diagram. Plus and minus zoom, arrow keys pan, 0 resets, F opens full screen.'));
     bindWheel(pre);
     const host = pre.parentElement;
     if (host && !host.querySelector(':scope > .rm-zoom')) {
-      host.append(makeToolbar(pre, 'Reset (0)', [['full', '⛶', 'Full screen (F)']]));
+      host.append(makeToolbar(pre, l10n.t('Reset (0)'), [['full', '⛶', l10n.t('Full screen (F)')]]));
     }
     apply({ box: pre, view });
   });
@@ -336,15 +337,15 @@ function openFull(pre: HTMLElement): void {
   overlay.className = 'rm-diagram-full';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Diagram, full screen');
+  overlay.setAttribute('aria-label', l10n.t('Diagram, full screen'));
   const stage = document.createElement('div');
   stage.className = 'rm-diagram-stage';
   stage.tabIndex = -1;
   const hint = document.createElement('div');
   hint.className = 'rm-diagram-hint';
-  hint.textContent = 'Wheel to zoom · drag to pan · 0 fits · Esc closes';
+  hint.textContent = l10n.t('Wheel to zoom · drag to pan · 0 fits · Esc closes');
   const target: Target = { box: stage, view: { scale: 1, x: 0, y: 0 } };
-  overlay.append(stage, makeToolbar(stage, 'Fit to window (0)', [['close', '✕', 'Close (Esc)']]), hint);
+  overlay.append(stage, makeToolbar(stage, l10n.t('Fit to window (0)'), [['close', '✕', l10n.t('Close (Esc)')]]), hint);
   document.body.append(overlay);
 
   const resize = new ResizeObserver(() => {

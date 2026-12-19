@@ -72,7 +72,7 @@ function getEnv(env: unknown): RenderEnv {
   return env as RenderEnv;
 }
 
-export function createMarkdownRenderer(): (source: string, options: RenderOptions) => RenderResult {
+export function createMarkdownRenderer(l10n = { t: (message: string) => message }): (source: string, options: RenderOptions) => RenderResult {
   const md = MarkdownIt({ html: true, linkify: true, typographer: false });
   md.use(footnote);
   md.use(taskLists, { enabled: false, label: true });
@@ -160,6 +160,13 @@ export function createMarkdownRenderer(): (source: string, options: RenderOption
   });
 
   // GitHub alerts: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]
+  const alertTitles: Record<string, string> = {
+    note: l10n.t('Note'),
+    tip: l10n.t('Tip'),
+    important: l10n.t('Important'),
+    warning: l10n.t('Warning'),
+    caution: l10n.t('Caution'),
+  };
   md.core.ruler.push('rm_alerts', (state) => {
     const tokens = state.tokens;
     for (let i = 0; i < tokens.length - 2; i++) {
@@ -177,7 +184,7 @@ export function createMarkdownRenderer(): (source: string, options: RenderOption
         if (next && (next.type === 'softbreak' || next.type === 'hardbreak')) inline.children.shift();
       }
       const title = new state.Token('html_inline', '', 0);
-      title.content = `<span class="rm-alert-title">${kind[0].toUpperCase()}${kind.slice(1)}</span>`;
+      title.content = `<span class="rm-alert-title">${escapeHtml(alertTitles[kind])}</span>`;
       inline.children.unshift(title);
     }
   });
@@ -248,7 +255,7 @@ export function createMarkdownRenderer(): (source: string, options: RenderOption
       source = '\n'.repeat(lineCount) + source.slice(fm[0].length);
       // Without a trailing newline the closing `---` line is not counted by lineCount.
       const end = /\n$/.test(fm[0]) ? lineCount : lineCount + 1;
-      prefix = `<details class="rm-frontmatter" data-line="0" data-line-end="${end}"><summary>Front matter</summary><pre class="rm-code"><code class="hljs language-yaml">${safeHighlight(fm[1], 'yaml')}</code></pre></details>\n`;
+      prefix = `<details class="rm-frontmatter" data-line="0" data-line-end="${end}"><summary>${escapeHtml(l10n.t('Front matter'))}</summary><pre class="rm-code"><code class="hljs language-yaml">${safeHighlight(fm[1], 'yaml')}</code></pre></details>\n`;
       env.blockLines.add(0);
       env.topBlocks.push({ line: 0, end, kind: 'front_matter', text: fm[1] });
     }

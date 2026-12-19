@@ -1,4 +1,5 @@
 // Quick navigation sidebar: heading outline with filter and active-section tracking.
+import * as l10n from '@vscode/l10n';
 import type { Heading } from '../src/protocol';
 import { buildHeadingIndex, findActiveSlug, type HeadingIndex, type HeadingPosition } from './activeHeading';
 import { onInvalidate } from './scroll';
@@ -57,7 +58,7 @@ export function setHeadings(next: Heading[], maxDepth: number): void {
     li.style.setProperty('--indent', String(h.level - minLevel));
     const a = document.createElement('a');
     a.href = `#${encodeURIComponent(h.slug)}`;
-    a.textContent = h.text || '(untitled)';
+    a.textContent = h.text || l10n.t('(untitled)');
     a.title = h.text;
     li.append(a);
     return li;
@@ -81,7 +82,9 @@ export function setTaskBadges(counts: ReadonlyMap<string, TaskCounts> | undefine
     badge.classList.toggle('rm-nav-tasks-active', c.active > 0);
     badge.classList.toggle('rm-nav-tasks-complete', c.done === c.total);
     badge.textContent = `${c.done}/${c.total}`;
-    badge.title = `${c.done} of ${c.total} tasks done` + (c.active ? `, ${c.active} in progress` : '');
+    badge.title = c.active
+      ? l10n.t('{0} of {1} tasks done, {2} in progress', c.done, c.total, c.active)
+      : l10n.t('{0} of {1} tasks done', c.done, c.total);
     li.append(badge);
   }
 }

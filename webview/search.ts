@@ -1,5 +1,6 @@
 // Highlights occurrences of the text selected in the source editor using the CSS Custom Highlight API
 // (no DOM mutation, so it is cheap and does not disturb scroll sync or selection).
+import * as l10n from '@vscode/l10n';
 import { expandTo } from './sections';
 import { invalidate, scrollProgrammatically } from './scroll';
 import { createIndexCache, findMatches, type IndexCache } from './searchIndex';
@@ -114,6 +115,6 @@ function showBadge(term: string, index: number, total: number): void {
   if (!badge) return;
   badge.hidden = false;
   const shown = term.length > 30 ? `${term.slice(0, 30)}…` : term;
-  badge.textContent = total ? `“${shown}” ${index}/${total}` : `“${shown}” no matches`;
+  badge.textContent = total ? `“${shown}” ${index}/${total}` : l10n.t('“{0}” no matches', shown);
   badge.classList.toggle('rm-no-match', total === 0);
 }

@@ -17,6 +17,9 @@ const EXPECTED = [
   'media/icon.png',
   'media/preview.css',
   'package.json',
+  'package.nls.json',
+  'package.nls.zh-cn.json',
+  'l10n/bundle.l10n.zh-cn.json',
 ];
 
 const output = execSync('npx vsce ls', { encoding: 'utf8' });

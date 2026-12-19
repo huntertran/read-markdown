@@ -1,7 +1,7 @@
 # Read Markdown
 
 A reading-focused Markdown preview for VS Code, built for the long documents AI coding agents generate
-(plans, specs, reports).
+(plans, specs, reports). The preview initially follows your VS Code display language. Open the gear menu and use the first tab (the globe) to switch between English and 简体中文. The choice applies to all previews. An open block edit keeps its draft and switches language after you save or cancel.
 
 ![Jumping through a long document with the outline, filtering headings and folding sections](docs/images/outline.gif)
 

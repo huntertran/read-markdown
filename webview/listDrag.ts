@@ -7,6 +7,7 @@
 // The preview reorders its own DOM first and then asks the extension to move the source lines.
 // The extension renders right after a successful edit, so the new content matches what is already
 // shown; on failure the items are put back.
+import * as l10n from '@vscode/l10n';
 import type { EditError, ToWebview } from '../src/protocol';
 import { post } from './api';
 import { REMOVED_SELECTOR } from './changes';
@@ -53,10 +54,10 @@ const SETTLE_MS = 200;
 const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
 const MESSAGES: Record<EditError, string> = {
-  stale: 'The file changed before the move was saved, so the list was put back.',
-  readonly: 'This document is read-only.',
-  invalid: 'This list could not be reordered in the source.',
-  failed: 'VS Code could not apply the move.',
+  stale: l10n.t('The file changed before the move was saved, so the list was put back.'),
+  readonly: l10n.t('This document is read-only.'),
+  invalid: l10n.t('This list could not be reordered in the source.'),
+  failed: l10n.t('VS Code could not apply the move.'),
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,8 +77,8 @@ export function initListDrag(options: Options): void {
   grip = document.createElement('button');
   grip.type = 'button';
   grip.className = 'rm-item-grip';
-  grip.title = 'Drag to reorder (Alt+↑/↓)';
-  grip.setAttribute('aria-label', 'Move list item. Alt+Up or Alt+Down moves it by one.');
+  grip.title = l10n.t('Drag to reorder (Alt+↑/↓)');
+  grip.setAttribute('aria-label', l10n.t('Move list item. Alt+Up or Alt+Down moves it by one.'));
   grip.hidden = true;
   grip.append(gripIcon());
   document.body.append(grip);

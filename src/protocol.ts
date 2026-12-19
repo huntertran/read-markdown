@@ -11,6 +11,9 @@ export interface Heading {
 
 // Every enum setting is one `as const` list with its type derived from it. The lists must equal the
 // `enum` of the matching setting in package.json (test/unit/settingsValues.test.ts checks that).
+export const PREVIEW_LANGUAGES = ['auto', 'en', 'zh-cn'] as const;
+export type PreviewLanguage = Exclude<(typeof PREVIEW_LANGUAGES)[number], 'auto'>;
+
 export const AUTO_OPEN_MODES = ['off', 'beside', 'active'] as const;
 export type AutoOpen = (typeof AUTO_OPEN_MODES)[number];
 export const NAV_POSITIONS = ['left', 'right'] as const;
@@ -36,6 +39,7 @@ export const MERMAID_LOOKS = ['classic', 'neo', 'handDrawn'] as const;
 export type MermaidLook = (typeof MERMAID_LOOKS)[number];
 
 export interface UiConfig {
+  language: PreviewLanguage;
   navShow: boolean;
   navPosition: NavPosition;
   navMaxDepth: number;
@@ -108,6 +112,7 @@ export interface DocChanges {
 
 /** Keys the webview quick panel may change (relative to `readMarkdown.`). */
 export const QUICK_SETTING_KEYS = [
+  'preview.language',
   'nav.show',
   'nav.position',
   'nav.maxDepth',
@@ -169,6 +174,7 @@ export type FromWebview =
   | { type: 'openLink'; href: string }
   | { type: 'updateSetting'; key: QuickSettingKey; value: unknown }
   | { type: 'openSettings' }
+  | { type: 'reloadLanguage' }
   | { type: 'copy'; text: string }
   | { type: 'showSource'; line?: number }
   /** Ask for the source of top-level block lines [start, end) as rendered at `docVersion`. */
@@ -209,6 +215,8 @@ export interface WebviewState {
   tableWidths?: TableWidths[];
   /** Selected tab (section id) of the ⚙ quick settings panel (webview/settingsPanel.ts). */
   settingsTab?: string;
+  /** Restore the open settings popover after switching preview languages. */
+  reopenLanguageSettings?: boolean;
 }
 
 /** Saved column widths (px) of one table; `key` = header text + occurrence, `index` = table position. */

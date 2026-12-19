@@ -10,6 +10,7 @@
 // In gutter mode nothing is inserted or wrapped: elements are only tagged for the change bars
 // (`changeGutter.ts`), and removals are marked on the following element (`data-rm-del-before`).
 // Clones lose `data-line*` / `id`, so scroll sync, editing, search and the outline ignore them.
+import * as l10n from '@vscode/l10n';
 import { type AlignItem, alignBlocks } from '../src/diff/blockDiff';
 import { diffTokens, similarity, tokenize, tokenizeLines } from '../src/diff/textDiff';
 import type { BlockChange, ChangesView } from '../src/protocol';
@@ -375,7 +376,7 @@ function cloneRemoved(el: HTMLElement, cls: string): HTMLElement {
   }
   for (const input of clone.querySelectorAll('input')) input.disabled = true;
   clone.classList.add(cls);
-  clone.setAttribute('aria-label', cls === 'rm-chg-del' ? 'Removed' : 'Moved from here');
+  clone.setAttribute('aria-label', cls === 'rm-chg-del' ? l10n.t('Removed') : l10n.t('Moved from here'));
   return clone;
 }
 

@@ -1,3 +1,4 @@
+import * as l10n from '@vscode/l10n';
 import * as assert from 'node:assert/strict';
 import { lineInputError, parseLineInput } from '../../src/preview/goToLine';
 
@@ -28,11 +29,11 @@ describe('parseLineInput', () => {
 
 describe('lineInputError', () => {
   it('shows no error for an empty box or a line', () => {
-    assert.equal(lineInputError('', 10), undefined);
-    assert.equal(lineInputError('12', 10), undefined);
+    assert.equal(lineInputError('', 10, l10n), undefined);
+    assert.equal(lineInputError('12', 10, l10n), undefined);
   });
 
   it('names the range otherwise', () => {
-    assert.equal(lineInputError('x', 10), 'Type a line number between 1 and 10.');
+    assert.equal(lineInputError('x', 10, l10n), 'Type a line number between 1 and 10.');
   });
 });

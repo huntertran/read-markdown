@@ -21,6 +21,7 @@ export interface LinkHost {
   confirm(target: vscode.Uri): Promise<boolean>;
   /** Resolves if the file system has `target`, rejects if not (or if it cannot be read). */
   stat(target: vscode.Uri): Promise<void>;
+  l10n: Pick<typeof vscode.l10n, 't'>;
   /** Shows a non-modal warning; not awaited. */
   warn(message: string): void;
   /** Opens (or reveals) a preview of a Markdown target. */
@@ -34,9 +35,13 @@ export interface LinkHost {
 }
 
 /** The texts of the confirmation shown before opening a target outside the allowed roots. */
-export function outsideTargetPrompt(target: vscode.Uri): { message: string; detail: string; accept: string } {
+export function outsideTargetPrompt(target: vscode.Uri, l10n: Pick<typeof vscode.l10n, 't'>): { message: string; detail: string; accept: string } {
   const shown = target.scheme === 'file' ? target.fsPath : target.toString(true);
-  return { message: 'This link opens a file outside the workspace.', detail: `The link points to:\n${shown}`, accept: 'Open' };
+  return {
+    message: l10n.t('This link opens a file outside the workspace.'),
+    detail: l10n.t('The link points to:\n{0}', shown),
+    accept: l10n.t('Open'),
+  };
 }
 
 /**
@@ -75,7 +80,7 @@ export class LinkOpener {
     try {
       await this.host.stat(target);
     } catch {
-      this.host.warn(`Read Markdown: file not found: ${target.fsPath || target.toString()}`);
+      this.host.warn(this.host.l10n.t('Read Markdown: file not found: {0}', target.fsPath || target.toString()));
       return;
     }
     if (MARKDOWN_EXT.test(target.path)) {

@@ -3,6 +3,7 @@
 // #rm-content, which every render replaces), are positioned from the blocks' boxes and redrawn
 // whenever layout moves. The number is drawn from `data-n` by CSS, so it is not DOM text that the
 // find widget or a selection would pick up. Clicking one reveals that line in the source editor.
+import * as l10n from '@vscode/l10n';
 import { post } from './api';
 import { onInvalidate } from './scroll';
 import { isFolded } from './sections';
@@ -85,7 +86,7 @@ function label(line: number, left: number, top: number, height: number): HTMLEle
   el.className = 'rm-ln';
   el.dataset.line = String(line);
   el.dataset.n = String(line + 1);
-  el.title = `Line ${line + 1}: show in the editor`;
+  el.title = l10n.t('Line {0}: show in the editor', line + 1);
   el.style.left = `${left}px`;
   el.style.top = `${top}px`;
   el.style.height = `${height}px`;

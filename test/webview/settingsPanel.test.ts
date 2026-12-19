@@ -22,8 +22,11 @@ const NO_PANEL_CONTROL: Partial<Record<QuickSettingKey, string>> = {
   'nav.width': 'set by dragging the outline resize handle (webview/navResize.ts)',
 };
 
-/** Host enum values that the panel deliberately does not offer: none today (every enum list is rendered through `labelled`). */
-const ENUM_VALUES_NOT_OFFERED: Partial<Record<QuickSettingKey, readonly string[]>> = {};
+/** Host enum values that the panel deliberately does not offer. */
+const ENUM_VALUES_NOT_OFFERED: Partial<Record<QuickSettingKey, readonly string[]>> = {
+  // The picker shows the effective language when the settings UI is set to follow VS Code.
+  'preview.language': ['auto'],
+};
 
 /** Every value a slider can be at: min, min + step, ... max (rounded to dodge float noise, clamped like the browser). */
 function sliderValues(c: { min: number; max: number; step: number }): number[] {
@@ -286,6 +289,22 @@ describe('settings panel', () => {
         assert.equal(panels()[0].inert, true);
         assert.equal(vscode.state?.settingsTab, SECTIONS[2].id);
         assert.notEqual(document.activeElement, tabs()[2]);
+      });
+
+      it('opens the gear on the language picker each time and writes the language code', () => {
+        build('appearance');
+        toggle.click();
+        assert.equal(tabs()[0].id, 'rm-settings-tab-language');
+        assert.deepEqual(selectedIndex(), [0]);
+        tabs()[1].click();
+        toggle.click();
+        toggle.click();
+        assert.deepEqual(selectedIndex(), [0]);
+        const picker = panels()[0].querySelector('select')!;
+        assert.deepEqual([...picker.options].map((o) => o.text), ['English', '简体中文']);
+        picker.value = 'zh-cn';
+        picker.dispatchEvent(new window.Event('change'));
+        assert.deepEqual(vscode.posted.at(-1), { type: 'updateSetting', key: 'preview.language', value: 'zh-cn' });
       });
 
       it('restores the saved tab, and falls back to the first one for an unknown id', () => {

@@ -1,6 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import * as vscode from 'vscode';
+import * as l10n from '@vscode/l10n';
+import zhCn from '../../l10n/bundle.l10n.zh-cn.json';
+import type { PreviewLanguage } from '../protocol';
 import { buildCsp } from './csp';
+
+export function previewBundle(language: PreviewLanguage) {
+  return language === 'zh-cn' ? zhCn : undefined;
+}
 
 function escapeAttr(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -26,13 +33,15 @@ export function getWebviewHtml(
   extensionUri: vscode.Uri,
   documentUri: vscode.Uri,
   allowRemoteContent: boolean,
+  language: PreviewLanguage,
 ): string {
   const nonce = randomBytes(16).toString('base64');
   const media = (...p: string[]) => webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, ...p)).toString();
+  const bundle = previewBundle(language);
   const csp = buildCsp({ cspSource: webview.cspSource, nonce, allowRemoteContent });
 
   return /* html */ `<!DOCTYPE html>
-<html lang="en">
+<html lang="${language}">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
@@ -41,35 +50,35 @@ export function getWebviewHtml(
   <style id="rm-vars"></style>
   <style id="rm-custom"></style>
 </head>
-<body data-uri="${escapeAttr(documentUri.toString())}" data-mermaid-src="${escapeAttr(media('dist', 'media', 'mermaid.min.js'))}">
+<body data-l10n="${bundle ? escapeAttr(JSON.stringify(bundle)) : ''}" data-uri="${escapeAttr(documentUri.toString())}" data-mermaid-src="${escapeAttr(media('dist', 'media', 'mermaid.min.js'))}">
   <div id="rm-app">
-    <nav id="rm-nav" aria-label="Document outline">
+    <nav id="rm-nav" aria-label="${escapeAttr(l10n.t('Document outline'))}">
       <div class="rm-nav-header">
-        <input id="rm-nav-filter" type="search" placeholder="Filter headings" aria-label="Filter headings" spellcheck="false">
+        <input id="rm-nav-filter" type="search" placeholder="${escapeAttr(l10n.t('Filter headings'))}" aria-label="${escapeAttr(l10n.t('Filter headings'))}" spellcheck="false">
         <div class="rm-nav-actions">
-          <button id="rm-fold-all" class="rm-icon-btn" data-mode="collapse" title="Collapse all sections" aria-label="Collapse all sections" hidden>
+          <button id="rm-fold-all" class="rm-icon-btn" data-mode="collapse" title="${escapeAttr(l10n.t('Collapse all sections'))}" aria-label="${escapeAttr(l10n.t('Collapse all sections'))}" hidden>
             ${COLLAPSE_ALL_ICON}${EXPAND_ALL_ICON}
           </button>
         </div>
       </div>
       <ol id="rm-nav-list"></ol>
-      <div id="rm-nav-empty" hidden>No headings</div>
+      <div id="rm-nav-empty" hidden>${escapeAttr(l10n.t('No headings'))}</div>
     </nav>
-    <div id="rm-nav-resizer" role="separator" aria-orientation="vertical" aria-label="Resize quick navigation" aria-valuemin="120" aria-valuemax="600" tabindex="0" title="Drag to resize, double-click to reset"></div>
+    <div id="rm-nav-resizer" role="separator" aria-orientation="vertical" aria-label="${escapeAttr(l10n.t('Resize quick navigation'))}" aria-valuemin="120" aria-valuemax="600" tabindex="0" title="${escapeAttr(l10n.t('Drag to resize, double-click to reset'))}"></div>
     <main id="rm-main">
-      <div id="rm-task-progress" role="progressbar" aria-label="Task progress" aria-valuemin="0" hidden><span class="rm-task-progress-done"></span><span class="rm-task-progress-active"></span></div>
+      <div id="rm-task-progress" role="progressbar" aria-label="${escapeAttr(l10n.t('Task progress'))}" aria-valuemin="0" hidden><span class="rm-task-progress-done"></span><span class="rm-task-progress-active"></span></div>
       <article id="rm-content" class="rm-markdown"></article>
     </main>
   </div>
   <div id="rm-toolbar">
     <span id="rm-search-badge" hidden></span>
-    <button id="rm-toggle-nav" class="rm-icon-btn" title="Toggle quick navigation" aria-label="Toggle quick navigation">&#x2630;</button>
-    <button id="rm-top" class="rm-icon-btn" title="Back to top" aria-label="Back to top">&#x2191;</button>
-    <button id="rm-toggle-changes" class="rm-icon-btn" title="Show changes as bars only" aria-label="Show changes as bars only" aria-pressed="true" hidden>${CHANGES_ICON}</button>
-    <button id="rm-follow-tasks" class="rm-icon-btn" title="Stop following steps in progress" aria-label="Follow steps in progress" aria-pressed="true" hidden>${FOLLOW_ICON}</button>
-    <button id="rm-open-settings" class="rm-icon-btn" title="Reading settings" aria-label="Reading settings">&#x2699;</button>
+    <button id="rm-toggle-nav" class="rm-icon-btn" title="${escapeAttr(l10n.t('Toggle quick navigation'))}" aria-label="${escapeAttr(l10n.t('Toggle quick navigation'))}">&#x2630;</button>
+    <button id="rm-top" class="rm-icon-btn" title="${escapeAttr(l10n.t('Back to top'))}" aria-label="${escapeAttr(l10n.t('Back to top'))}">&#x2191;</button>
+    <button id="rm-toggle-changes" class="rm-icon-btn" title="${escapeAttr(l10n.t('Show changes as bars only'))}" aria-label="${escapeAttr(l10n.t('Show changes as bars only'))}" aria-pressed="true" hidden>${CHANGES_ICON}</button>
+    <button id="rm-follow-tasks" class="rm-icon-btn" title="${escapeAttr(l10n.t('Stop following steps in progress'))}" aria-label="${escapeAttr(l10n.t('Follow steps in progress'))}" aria-pressed="true" hidden>${FOLLOW_ICON}</button>
+    <button id="rm-open-settings" class="rm-icon-btn" title="${escapeAttr(l10n.t('Reading settings'))}" aria-label="${escapeAttr(l10n.t('Reading settings'))}">&#x2699;</button>
   </div>
-  <div id="rm-settings" role="dialog" aria-label="Reading settings" hidden></div>
+  <div id="rm-settings" role="dialog" aria-label="${escapeAttr(l10n.t('Reading settings'))}" hidden></div>
   <script nonce="${nonce}" src="${media('dist', 'media', 'main.js')}"></script>
 </body>
 </html>`;

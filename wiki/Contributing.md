@@ -66,6 +66,14 @@ Code under `src/render/`, `src/diff/` and `src/config/styles.ts` has no `vscode`
 - **Scroll sync works in both directions** and relies on echo suppression on both sides. Keep it when touching scroll code.
 - **Webview class names** are used by the GIF recording scenes in `scripts/demo/`. Update the scenes when you rename one.
 
+## Translating the extension
+
+The preview follows the VS Code display language until the reader chooses a language in the gear menu. Workbench contributions follow VS Code. English messages are the fallback.
+
+- For commands, settings and other contributions, reference `%key%` in `package.json` and add matching entries to `package.nls.json` (English) and `package.nls.<locale>.json`.
+- Use `vscode.l10n.t(...)` in the extension host and `@vscode/l10n` in the webview. The preview uses the selected runtime bundle from `l10n/` on both sides. Keep placeholders such as `{0}` in translated messages. Keep setting keys and option values language-independent.
+- To try Simplified Chinese, enable the Chinese (Simplified) Language Pack, select `zh-cn` with **Configure Display Language**, reload and open a preview. Check the navigation filter, the layout and change settings, and their tooltips.
+
 ## Dependencies and the lockfile
 
 CI installs with npm 10 (Node 22). If you change `package-lock.json` with a newer npm, check it with:

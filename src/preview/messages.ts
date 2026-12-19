@@ -26,6 +26,7 @@ const validators: { [K in FromWebview['type']]: (m: Fields) => boolean } = {
   // Shape only: `validateQuickSetting` decides which keys and values are allowed.
   updateSetting: (m) => isString(m.key) && isJsonPrimitive(m.value),
   openSettings: () => true,
+  reloadLanguage: () => true,
   copy: (m) => isString(m.text),
   showSource: (m) => optional(m.line, isIndex),
   requestBlockSource: (m) => isIndex(m.start) && isIndex(m.end) && isIndex(m.docVersion),

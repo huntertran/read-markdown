@@ -30,6 +30,7 @@ Every setting lives under `readMarkdown.*`. Open the Settings UI (`Ctrl+,`) and 
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
+| `readMarkdown.preview.language` ⚙ | string | `"auto"` | Language of the Read Markdown preview. By default it follows the VS Code display language.<br><br>Values: `auto`<br>`en`<br>`zh-cn` |
 | `readMarkdown.preview.replaceDefault` | boolean | `false` | Use Read Markdown for `Ctrl+Shift+V` / `Ctrl+K V` instead of the built-in Markdown preview. |
 | `readMarkdown.preview.autoOpen` | string | `"off"` | Automatically open the preview when a Markdown file is opened.<br><br>Values: `off`: Do not open the preview automatically.<br>`beside`: Open the preview beside the editor when a Markdown file is opened.<br>`active`: Open the preview in the same editor group when a Markdown file is opened. |
 | `readMarkdown.preview.scrollSync` | boolean | `true` | Synchronize scrolling between the Markdown source and the preview. |
