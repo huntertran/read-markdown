@@ -184,6 +184,11 @@ Press `F5` to launch an Extension Development Host with `test/fixtures` open.
 - `webview/`: preview UI (outline, sections, search highlight, scroll sync, settings panel)
 - `media/preview.css`: preview styles
 
+## Contributors
+
+Thanks to [Siyuan (@zhu-siyuan)](https://github.com/zhu-siyuan) for translating Read Markdown
+into Simplified Chinese and adding the preview language picker in [PR #1](https://github.com/huntertran/read-markdown/pull/1).
+
 ## License
 
 GPL-3.0

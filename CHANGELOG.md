@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.0
+
+- Choose a preview language from the globe tab in reading settings. Thanks to
+  [@zhu-siyuan](https://github.com/zhu-siyuan) for the Simplified Chinese translation and the
+  language picker in [PR #1](https://github.com/huntertran/read-markdown/pull/1).
+- Added Canadian French, German, Japanese, Spanish, and Vietnamese. By default, the preview follows
+  the VS Code display language. If you switch languages while editing a block, the preview waits
+  until you save or cancel.
+- Tab titles, dialogs, and the clipboard notification follow the VS Code display language even
+  when you choose a different preview language.
+- Updated DOMPurify, cross-spawn, and minimatch. The preview and Mermaid diagrams now use the
+  same version of DOMPurify.
+
 ## 0.7.0
 
 - Go to Line in the preview: `Ctrl+G` while a preview is the active editor asks for a line, scrolls the
